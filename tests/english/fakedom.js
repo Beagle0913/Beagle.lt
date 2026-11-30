@@ -112,13 +112,15 @@ function boot(files, opts) {
   const brand = mk('p', 'brand');
   const app = mk('main', 'app');
   doc.body.append(sitebar, brand, app);
-  const store = {};
+  const store = Object.assign({}, opts.stored);
   const ctx = vm.createContext({
     console, document: doc,
     window: { matchMedia: () => ({ matches: !!opts.reduced }), scrollTo() {} },
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }
   });
   ctx.window.document = doc;
+  ctx.window.localStorage = ctx.localStorage;
+  ctx.window.confirm = opts.confirm || (() => true);
   const dir = path.join(__dirname, '..', '..', 'site', 'english', 'js');
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
   return { doc, app, ctx, store, ENG: vm.runInContext('globalThis.ENG', ctx) };

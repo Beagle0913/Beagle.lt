@@ -31,12 +31,12 @@
       "path": "english/",
       "name": { "lt": "English", "en": "English" },
       "summary": {
-        "lt": "Molecular biology vocabulary in English: cutting and joining DNA, molecular cloning, DNA sequencing.",
-        "en": "Molecular biology vocabulary in English: cutting and joining DNA, molecular cloning, DNA sequencing."
+        "lt": "Molecular biology vocabulary in English for the final test: DNA and RNA structure, proteins, genome organization, recombinant DNA.",
+        "en": "Molecular biology vocabulary in English for the final test: DNA and RNA structure, proteins, genome organization, recombinant DNA."
       },
       "note": {
-        "lt": "Based on L. A. Allison, Fundamental Molecular Biology, Ch 8",
-        "en": "Based on L. A. Allison, Fundamental Molecular Biology, Ch 8"
+        "lt": "Based on L. A. Allison, Fundamental Molecular Biology, Ch 2–5 and 8",
+        "en": "Based on L. A. Allison, Fundamental Molecular Biology, Ch 2–5 and 8"
       }
     }
   ]
