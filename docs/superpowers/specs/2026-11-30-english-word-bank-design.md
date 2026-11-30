@@ -192,3 +192,16 @@ Existing `js/lesson.js`, `strings.js`, `engine.js`, `scenes.js`, `ui.js` stay as
 ## Left to the builder
 
 The visual style (match Clone a gene and the site: IBM Plex fonts already loaded, light and dark), exact wording of interface strings (short, plain English), the file split, the shuffle routine, and how the bank stays visible while scrolling.
+
+## Change 2026-11-30: Final test
+
+The user asked for a test over the whole course and chose **parts from sets** (over new mixed papers, which would need about 90 new sentences and cross-chapter ambiguity checks).
+
+- **Final test** button at the top of the Start screen, above Review mistakes, showing the best test score ("best 24 / 30") once there is one.
+- A test has **5 parts**, one per chapter in list order (2, 3, 4, 5, 8). Each part takes **one random set** of that chapter and **6 random sentences** from it, with that set's **full bank** (shuffled). So every gap still has exactly one fitting word; the unused words are extra decoys. Every new test draws again.
+- Parts are shown one at a time: header "Final test · Part 2 of 5 · Ch 3 The Versatility of RNA", the bank, 6 sentences, then **← Previous part** / **Next part →**. Answers are kept when moving between parts. Placing words works as in a set.
+- **Exam rules:** no Check per part and no feedback before the end. The last part has **Submit test**. If gaps are still empty, it asks "n gaps are empty. Submit anyway?"; empty gaps count as wrong.
+- **Results:** "Score: n / 30", a line per chapter ("Ch 2 The Structure of DNA: 5 / 6"), then every wrong or empty gap: the sentence with the right word, what was placed (or "empty"), and "wrong form" where the placed word was the item's `other`. Buttons **New test** and **All sets**.
+- **Progress:** the best test score is saved as `testBest` (a number) in `beagle-english-v1`, next to `best` and `missed`. Each test sentence follows the missed rule: wrong or empty joins missed, right leaves missed. Set best scores do not change.
+- Leaving a test before submitting (**← All sets**) asks "Leave the test? Your answers will be lost."
+- No timer.

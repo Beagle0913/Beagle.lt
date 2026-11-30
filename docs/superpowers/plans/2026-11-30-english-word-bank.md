@@ -124,3 +124,21 @@ Agent R1: `ch2.js`, `ch3.js`. Agent R2: `ch4.js`, `ch5.js`, `ch8.js`. Reviewers 
 - [ ] **Step 1:** Checker on all five files: `0 errors`. `npm test`: pass.
 - [ ] **Step 2:** Browser check: play a set to the end on desktop and at 360×640; check Clone a gene still plays.
 - [ ] **Step 3:** Commit content; push; open the pull request.
+
+### Task 5: Final test (one agent)
+
+Spec: the section "Change 2026-11-30: Final test". Global Constraints above still apply.
+
+**Files:**
+- Modify: `site/english/js/wb-engine.js`, `site/english/js/wb-ui.js`, `site/english/wordbank.css`, `site/english/README.md`
+- Test: `tests/english/wb-engine.test.js`, `tests/english/wb-ui.test.js`
+
+**Interfaces** (on `ENG.WB`, no DOM in the engine):
+- `newTest(rand = Math.random) -> Test`; `Test = { parts: Round[] /* 5 rounds, one per chapter in allSets() order, each newRound(set, 6 items, rand) with the full bank */, submitted: boolean }`.
+- `submitTest(test) -> Result`, once (a second call returns the same result and changes nothing); `Result = { score, total, chapters: [{ ch, title, score, total }], wrong: [{ item, set, given /* word or null */, wrongForm: boolean }] }`. Slots end `right` or `wrong`; `firstRight` is set for every item.
+- `recordTest(p, test) -> p`: `p.testBest` = max; missed per the spec; set `best` untouched. `loadProgress` keeps a numeric `testBest` (0..total of any test, i.e. a finite number ≥ 0) and drops anything else.
+
+- [ ] **Step 1: Engine tests** (`wb-engine.test.js`, seeded `rand`, real content via `wb-load.js`): `newTest` gives 5 parts with `ch` 2, 3, 4, 5, 8 in order; each part has 6 distinct items all from one set and a bank equal (as a set) to `bankOf(thatSet)`; two different seeds give different tests. `submitTest` with all-right answers → 30 / 30; with one gap empty and one gap holding the item's `other` → 28, the `wrong` list has both, `wrongForm` true only for the second; a second `submitTest` call changes nothing. `recordTest`: `testBest` keeps the max; the two wrong items join `missed`; a right item that was in `missed` leaves it; set `best` unchanged. `loadProgress` with `testBest: 'x'` or `-1` drops it. Run `node --test tests/english/wb-engine.test.js`. Expected: FAIL.
+- [ ] **Step 2: Implement** the engine part. Run the test. Expected: PASS. Run `npm test`. Commit: `English Word bank: final test engine`.
+- [ ] **Step 3: UI tests** (`wb-ui.test.js`): the Start screen has a `Final test` button above `Review mistakes`; a test shows `Final test · Part 1 of 5` and a bank with as many words as `bankOf` of its set; an answer placed in part 1 is still there after Next and Previous; there is no Check button in a test; Submit on part 5 with empty gaps calls `confirm` (stubbed) and, when confirmed, shows `Score: n / 30` and five chapter lines; leaving mid-test calls `confirm`; after a submitted test the Start screen shows `best n / 30`. Run: Expected FAIL.
+- [ ] **Step 4: Implement** the screens in `wb-ui.js` (strings at the top, as before) and any styles in `wordbank.css` (results: right word in the green style, the placed wrong word struck through). Run `npm test`. Expected: PASS. Update `site/english/README.md`. Commit: `English Word bank: final test screens`.
