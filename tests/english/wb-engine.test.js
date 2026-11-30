@@ -200,3 +200,82 @@ test('saveProgress and clearProgress never throw; they use the one key', () => {
   WB.saveProgress(null, { best: {}, missed: [] });
   WB.clearProgress(null);
 });
+
+/* ---------- the final test (real content, its own engine instance) ---------- */
+const REAL = load().WB;
+const fillTestRight = (t) => { for (const p of t.parts) for (const i of p.items) REAL.place(p, i.id, i.answer); };
+
+test('newTest: 5 parts for chapters 2, 3, 4, 5, 8; 6 distinct items of one set; the set\'s full bank; seeds differ', () => {
+  const t = REAL.newTest(seeded(7));
+  assert.equal(t.parts.length, 5);
+  assert.equal(t.submitted, false);
+  assert.deepEqual(plain(t.parts.map((p) => p.ch)), [2, 3, 4, 5, 8]);
+  for (const p of t.parts) {
+    assert.equal(p.items.length, 6);
+    assert.equal(new Set(p.items.map((i) => i.id)).size, 6);
+    assert.ok(p.items.every((i) => p.set.items.includes(i)));
+    assert.ok(REAL.chapters.find((c) => c.ch === p.ch).sets.includes(p.set));
+    assert.deepEqual(plain([...p.bank].sort()), plain([...REAL.bankOf(p.set)].sort()));
+  }
+  const sig = (x) => x.parts.map((p) => p.set.id + ':' + p.items.map((i) => i.id).join(',')).join('|');
+  assert.notEqual(sig(REAL.newTest(seeded(1))), sig(REAL.newTest(seeded(2))));
+});
+
+test('submitTest: all right is 30 / 30; empty and other-form gaps are wrong; a second call changes nothing', () => {
+  const t = REAL.newTest(seeded(3));
+  fillTestRight(t);
+  const r = REAL.submitTest(t);
+  assert.equal(r.score, 30);
+  assert.equal(r.total, 30);
+  assert.deepEqual(plain(r.chapters.map((c) => [c.ch, c.score, c.total])), [[2, 6, 6], [3, 6, 6], [4, 6, 6], [5, 6, 6], [8, 6, 6]]);
+
+  const u = REAL.newTest(seeded(3));
+  fillTestRight(u);
+  const [a, b] = u.parts[0].items.filter((i) => i.other).slice(0, 2);
+  REAL.unplace(u.parts[0], a.id);
+  REAL.unplace(u.parts[0], b.id);
+  // a's answer may now be free; put b's other form into b (if it is free)
+  assert.equal(REAL.place(u.parts[0], b.id, b.other), true);
+  const res = REAL.submitTest(u);
+  assert.equal(res.score, 28);
+  assert.equal(res.wrong.length, 2);
+  const wa = res.wrong.find((w) => w.item.id === a.id);
+  const wb = res.wrong.find((w) => w.item.id === b.id);
+  assert.equal(wa.given, null);
+  assert.equal(wa.wrongForm, false);
+  assert.equal(wb.given, b.other);
+  assert.equal(wb.wrongForm, true);
+  assert.ok(u.parts.every((p) => p.items.every((i) => p.slots[i.id].state === 'right' || p.slots[i.id].state === 'wrong')));
+  assert.ok(u.parts.every((p) => p.items.every((i) => i.id in p.firstRight)));
+  const again = REAL.submitTest(u);
+  assert.equal(again, res);
+  assert.equal(again.score, 28);
+});
+
+test('recordTest: testBest keeps the max, wrong items join missed, right ones leave it, set best untouched', () => {
+  const t = REAL.newTest(seeded(5));
+  fillTestRight(t);
+  const [a, b] = t.parts[1].items;
+  REAL.unplace(t.parts[1], a.id);
+  REAL.unplace(t.parts[1], b.id);
+  const right = t.parts[0].items[0];
+  const p0 = { best: { [t.parts[0].set.id]: 4 }, missed: [right.id, 'other-id'], testBest: 29 };
+  const p1 = REAL.recordTest(p0, t);
+  assert.equal(p1.testBest, 29);
+  assert.ok(p1.missed.includes(a.id) && p1.missed.includes(b.id));
+  assert.ok(!p1.missed.includes(right.id));
+  assert.deepEqual(plain(p1.best), plain(p0.best));
+  const p2 = REAL.recordTest({ best: {}, missed: [] }, t);
+  assert.equal(p2.testBest, 28);
+});
+
+test('loadProgress keeps a numeric testBest and drops anything else; saveProgress writes it', () => {
+  const store = (v) => ({ getItem: () => JSON.stringify(v) });
+  assert.equal(REAL.loadProgress(store({ testBest: 24 })).testBest, 24);
+  assert.equal(REAL.loadProgress(store({ testBest: 'x' })).testBest, undefined);
+  assert.equal(REAL.loadProgress(store({ testBest: -1 })).testBest, undefined);
+  assert.equal(REAL.loadProgress(store({ best: {} })).testBest, undefined);
+  let saved;
+  REAL.saveProgress({ setItem: (k, v) => { saved = JSON.parse(v); } }, { best: {}, missed: [], testBest: 12 });
+  assert.equal(saved.testBest, 12);
+});

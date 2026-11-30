@@ -149,6 +149,7 @@
         if (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= set.items.length) out.best[set.id] = n;
       }
     }
+    if (typeof data.testBest === 'number' && Number.isFinite(data.testBest) && data.testBest >= 0) out.testBest = data.testBest;
     if (Array.isArray(data.missed)) {
       const seen = new Set();
       for (const id of data.missed) {
@@ -160,7 +161,7 @@
     return out;
   }
   function saveProgress(storage, p) {
-    try { if (storage) storage.setItem(WB.KEY, JSON.stringify({ best: p.best, missed: p.missed })); } catch (e) { /* storage blocked: carry on */ }
+    try { if (storage) storage.setItem(WB.KEY, JSON.stringify(typeof p.testBest === 'number' ? { best: p.best, missed: p.missed, testBest: p.testBest } : { best: p.best, missed: p.missed })); } catch (e) { /* storage blocked: carry on */ }
   }
   function clearProgress(storage) {
     try { if (storage) storage.removeItem(WB.KEY); } catch (e) { /* ignore */ }
@@ -172,7 +173,9 @@
     for (const item of round.items) {
       if (round.firstRight[item.id]) missed.delete(item.id); else missed.add(item.id);
     }
-    return { best, missed: [...missed] };
+    const out = { best, missed: [...missed] };
+    if (typeof p.testBest === 'number') out.testBest = p.testBest;
+    return out;
   }
   function reviewGroups(p) {
     const miss = new Set(p.missed);
@@ -184,5 +187,59 @@
     return out;
   }
 
-  Object.assign(WB, { shuffle, allSets, findSet, findItem, bankOf, newRound, available, place, unplace, allFilled, check, showAnswers, isDone, firstTryScore, loadProgress, saveProgress, clearProgress, recordRound, reviewGroups });
+  /* ---------- the final test: one part per chapter ---------- */
+  const TEST_ITEMS = 6;
+  function newTest(rand) {
+    const r = rand || Math.random;
+    const parts = [];
+    const chapters = WB.chapters.slice().sort((a, b) => a.ch - b.ch);
+    for (const c of chapters) {
+      if (!c.sets.length) continue;
+      const set = c.sets[Math.floor(r() * c.sets.length)];
+      const items = shuffle(set.items, r).slice(0, TEST_ITEMS);
+      const part = newRound(set, items, r, false);
+      part.ch = c.ch;
+      part.chTitle = c.title;
+      parts.push(part);
+    }
+    return { parts, submitted: false, result: null };
+  }
+  function submitTest(test) {
+    if (test.submitted && test.result) return test.result;
+    const result = { score: 0, total: 0, chapters: [], wrong: [] };
+    for (const part of test.parts) {
+      let score = 0;
+      for (const item of part.items) {
+        const slot = part.slots[item.id];
+        const given = slot.word;
+        result.total += 1;
+        if (given === item.answer) {
+          slot.state = 'right';
+          part.firstRight[item.id] = true;
+          score += 1;
+        } else {
+          slot.state = 'wrong';
+          part.firstRight[item.id] = false;
+          result.wrong.push({ item, set: part.set, given, wrongForm: given !== null && !!item.other && given === item.other });
+        }
+      }
+      result.score += score;
+      result.chapters.push({ ch: part.ch, title: part.chTitle, score, total: part.items.length });
+    }
+    test.submitted = true;
+    test.result = result;
+    return result;
+  }
+  function recordTest(p, test) {
+    const result = submitTest(test);
+    const missed = new Set(p.missed);
+    for (const part of test.parts) {
+      for (const item of part.items) {
+        if (part.firstRight[item.id]) missed.delete(item.id); else missed.add(item.id);
+      }
+    }
+    return { best: Object.assign({}, p.best), missed: [...missed], testBest: Math.max(typeof p.testBest === 'number' ? p.testBest : 0, result.score) };
+  }
+
+  Object.assign(WB, { newTest, submitTest, recordTest, shuffle, allSets, findSet, findItem, bankOf, newRound, available, place, unplace, allFilled, check, showAnswers, isDone, firstTryScore, loadProgress, saveProgress, clearProgress, recordRound, reviewGroups });
 })(globalThis.ENG = globalThis.ENG || {});
