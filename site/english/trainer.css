@@ -55,6 +55,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* header */
 .top { display: flex; align-items: center; gap: 12px 20px; padding: 2px 20px; width: 100%; max-width: 1200px; margin: 0 auto; }
 .brand { font: 700 24px/1.1 var(--ui); margin: 0; }
+.back { color: var(--accent); font: 600 18px/1.3 var(--ui); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
 .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-left: auto; }
 .langs button { border: 0; background: var(--sheet); padding: 2px 14px; font: 600 16px/1.5 var(--ui); min-height: 34px; }
 .langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
