@@ -54,9 +54,9 @@
   }
   // the cation class in words (nominative and genitive)
   function catName(p) {
-    if (p.kind === 'benzyl') return { nom: t('benzilkatijonas', 'a benzylic carbocation'), gen: t('benzilkatijono', 'the benzylic carbocation') };
+    if (p.kind === 'benzyl') return { nom: t('benzilkatijonas', 'a benzylic carbocation'), gen: t('benzilkatijono', 'the benzylic carbocation'), acc: t('benzilkatijoną', 'a benzylic carbocation') };
     const i = p.cls - 1;
-    return { nom: t(LTCLS[i] + ' karbokatijonas', 'a ' + ENCLS[i] + ' carbocation'), gen: t(LTCLS_G[i] + ' karbokatijono', 'the ' + ENCLS[i] + ' carbocation') };
+    return { nom: t(LTCLS[i] + ' karbokatijonas', 'a ' + ENCLS[i] + ' carbocation'), gen: t(LTCLS_G[i] + ' karbokatijono', 'the ' + ENCLS[i] + ' carbocation'), acc: t(LTCLS_A[i] + ' karbokatijoną', 'a ' + ENCLS[i] + ' carbocation') };
   }
   const toCarboxylate = (s) => s.replace(/C\(O\)=O/g, 'C(=O)[O-]').replace(/OC\(=O\)/g, '[O-]C(=O)');
   const toAldehyde = (s) => ((s.match(/C\(O\)=O/g) || []).length === 1 && /C\(O\)=O$/.test(s) ? s.replace(/C\(O\)=O$/, 'C=O') : null);
@@ -194,6 +194,7 @@
 
   const LTCLS = ['pirminis', 'antrinis', 'tretinis'];
   const LTCLS_G = ['pirminio', 'antrinio', 'tretinio'];
+  const LTCLS_A = ['pirminį', 'antrinį', 'tretinį'];
   const ENCLS = ['primary', 'secondary', 'tertiary'];
 
   // pools of alkenes (all stay within the namer's scope and avoid ring-closure double bonds)
@@ -330,8 +331,8 @@
           src: 'L7 p11'
         },
         {
-          rule: t('Karbokatijonų stabilumas: benzilkatijonas > alilkatijonas > tretinis > antrinis > pirminis > metilkatijonas.',
-            'Carbocation stability: benzyl > allyl > tertiary > secondary > primary > methyl.'),
+          rule: t('Karbokatijonų stabilumas: benzilkatijonas > alilkatijonas > tretinis > antrinis > pirminis > metilkatijonas. Tai kurso eilė; paprasčiausias benzilo katijonas yra tarp antrinio ir tretinio, o alilo – maždaug kaip antrinis.',
+            'Carbocation stability: benzyl > allyl > tertiary > secondary > primary > methyl. This is the course order; the parent benzyl cation lies between secondary and tertiary, and the parent allyl cation is about as stable as a secondary one.'),
           src: 'L7 p9'
         },
         {
@@ -572,8 +573,8 @@
         { scheme: { items: [{ smi: 'CC=C' }, { plus: true }, { smi: 'O' }, { arrow: '→', above: f('H2SO4') }, { smi: 'CC(C)O' }] }, caption: t('Propenas: pagrindinis produktas 2-propanolis.', 'Propene: the main product is 2-propanol.') },
         { h: t('Koncentruota sieros rūgštis: alkilhidrosulfatas', 'Concentrated sulfuric acid: an alkyl hydrogen sulfate') },
         {
-          p: t('Koncentruota $H2SO4$ prie alkeno jungiasi kaip $HX$: protonas prisijungia pagal Markovnikovo taisyklę, o gautą karbokatijoną atakuoja hidrosulfato anijonas. Susidaro alkilhidrosulfatas (rūgštusis sieros rūgšties esteris). Jį virinant su vandeniu, hidrolizuojasi ir susidaro alkoholis, o sieros rūgštis atsikuria. Taip pat vyksta ir tiesioginė hidratacija: vandenį prie alkenų galima jungti ir su $H3PO4$ ar $HNO3$ katalizatoriumi.',
-            'Concentrated $H2SO4$ adds to an alkene like $HX$: the proton bonds according to Markovnikov’s rule and the hydrogen sulfate anion attacks the carbocation. An alkyl hydrogen sulfate (an acid ester of sulfuric acid) forms. Heated with water, it is hydrolysed to the alcohol and sulfuric acid is regenerated. Water can also be added directly with $H3PO4$ or $HNO3$ as the catalyst.'),
+          p: t('Koncentruota $H2SO4$ prie alkeno jungiasi kaip $HX$: protonas prisijungia pagal Markovnikovo taisyklę, o gautą karbokatijoną atakuoja hidrosulfato anijonas. Susidaro alkilhidrosulfatas (rūgštusis sieros rūgšties esteris). Jį virinant su vandeniu, hidrolizuojasi ir susidaro alkoholis, o sieros rūgštis atsikuria. Taip pat vyksta ir tiesioginė hidratacija: vandenį prie alkenų galima jungti ir su $H3PO4$ katalizatoriumi.',
+            'Concentrated $H2SO4$ adds to an alkene like $HX$: the proton bonds according to Markovnikov’s rule and the hydrogen sulfate anion attacks the carbocation. An alkyl hydrogen sulfate (an acid ester of sulfuric acid) forms. Heated with water, it is hydrolysed to the alcohol and sulfuric acid is regenerated. Water can also be added directly with $H3PO4$ as the catalyst.'),
           src: 'T p57'
         },
         { scheme: { items: [{ smi: 'CC=C' }, { plus: true }, { smi: 'OS(=O)(=O)O' }, { arrow: '→', above: f('H2SO4 (konc.)') }, { smi: 'CC(C)OS(=O)(=O)O' }, { arrow: '→', above: f('H2O, t°') }, { smi: 'CC(C)O' }], maxWidth: 700 }, caption: t('Propenas duoda izopropilhidrosulfatą, o šis hidrolizuojamas į 2-propanolį (Markovnikovo produktą).', 'Propene gives isopropyl hydrogen sulfate, which is hydrolysed to 2-propanol (the Markovnikov product).'), src: 'T p57' },
@@ -767,7 +768,7 @@
     },
     {
       list: [
-        t('Karbokatijonų stabilumas: benzilkatijonas > alilkatijonas > tretinis > antrinis > pirminis > metilkatijonas.', 'Carbocation stability: benzyl > allyl > tertiary > secondary > primary > methyl.'),
+        t('Karbokatijonų stabilumas: benzilkatijonas > alilkatijonas > tretinis > antrinis > pirminis > metilkatijonas (kurso eilė; paprasčiausias benzilo katijonas yra tarp antrinio ir tretinio, o alilo – maždaug kaip antrinis).', 'Carbocation stability: benzyl > allyl > tertiary > secondary > primary > methyl (course order; the parent benzyl cation lies between secondary and tertiary, and the parent allyl cation is about as stable as a secondary one).'),
         t('AE: lėtoji stadija – katijono susidarymas, greitoji – nukleofilo prisijungimas.', 'AE: the slow stage forms the cation, the fast stage adds the nucleophile.'),
         t('Elektronų akceptorinis pakaitas prie C=C: karbonilo ar nitrilo grupės heteroatomas protonizuojamas; esant $CF3$, $H+$ jungiasi prie anglies šalia grupės. Abiem atvejais nukleofilas jungiasi prie tolimesnės (β) anglies.', 'An electron-withdrawing group on the C=C: with a carbonyl or nitrile group its heteroatom is protonated; with $CF3$, $H+$ adds to the carbon next to the group. In both cases the nucleophile bonds to the far (β) carbon.'),
         t('Atpažinimas: bromo vanduo ir $KMnO4$ praranda spalvą; $KMnO4$ palieka rudą $MnO2$.', 'Test: bromine water and $KMnO4$ lose their colour; $KMnO4$ leaves brown $MnO2$.'),
@@ -1010,7 +1011,11 @@
       title: t('Karbokatijonų stabilumas', 'Carbocation stability'),
       mirrors: ['S4.12'],
       gen(rng, ctx) {
+        // S1: the parent benzyl / allyl cation (benzylT / allylT = tertiary benzylic / allylic) is listed only with primary and methyl cations;
+        // with tertiary or secondary alkyl cations the only conjugated one is a single tertiary benzylic or tertiary allylic cation
         const CAT = [
+          ['benzylT', ['C[C+](C)c1ccccc1']],
+          ['allylT', ['C=C[C+](C)C']],
           ['benzyl', ['[CH2+]c1ccccc1']],
           ['allyl', ['C=C[CH2+]']],
           ['tert', ['C[C+](C)C', 'CC[C+](C)C', 'CC[C+](C)CC', 'C[C+]1CCCCC1', 'CC(C)[C+](C)C']],
@@ -1019,12 +1024,30 @@
           ['meth', ['[CH3+]']]
         ];
         const n = ctx.int(4, 5);
-        const classes = ctx.shuffle(CAT.slice()).slice(0, n).sort((a, b) => CAT.indexOf(a) - CAT.indexOf(b));
+        const okList = (cl) => {
+          const ids = cl.map(c => c[0]);
+          const has = (x) => ids.indexOf(x) >= 0;
+          const parent = has('benzyl') || has('allyl'), tertC = has('benzylT') || has('allylT');
+          if (has('benzylT') && has('allylT')) return false;
+          if (parent && tertC) return false;
+          if (parent && (has('tert') || has('sec'))) return false;
+          return true;
+        };
+        let classes;
+        do { classes = ctx.shuffle(CAT.slice()).slice(0, n); } while (!okList(classes));
+        classes.sort((a, b) => CAT.indexOf(a) - CAT.indexOf(b));
         const options = classes.map(c => ({ mol: { smi: ctx.pick(c[1]) } }));
-        const conj = classes.some(c => c[0] === 'benzyl' || c[0] === 'allyl');
+        const conj = classes.some(c => /^(benzyl|allyl)/.test(c[0]));
+        const parentConj = classes.some(c => c[0] === 'benzyl' || c[0] === 'allyl');
+        const CN = {
+          benzylT: { lt: 'tretinis benzilkatijonas', en: 'tertiary benzyl' }, allylT: { lt: 'tretinis alilkatijonas', en: 'tertiary allyl' },
+          benzyl: { lt: 'benzilkatijonas', en: 'benzyl' }, allyl: { lt: 'alilkatijonas', en: 'allyl' },
+          tert: { lt: 'tretinis', en: 'tertiary' }, sec: { lt: 'antrinis', en: 'secondary' }, prim: { lt: 'pirminis', en: 'primary' }, meth: { lt: 'metilkatijonas', en: 'methyl' }
+        };
+        const ordLT = classes.map(c => CN[c[0]].lt).join(' > '), ordEN = classes.map(c => CN[c[0]].en).join(' > ');
         const reason = conj
           ? {
-            prompt: t('Kodėl alilkatijonas ir benzilkatijonas stabilesni už alkilkatijonus?', 'Why are allyl and benzyl cations more stable than alkyl cations?'),
+            prompt: t('Kodėl alilkatijonas ir benzilkatijonas stabilesni už tos pačios klasės alkilkatijonus?', 'Why are allyl and benzyl cations more stable than alkyl cations of the same class?'),
             options: [
               { text: t('Teigiamas krūvis pasiskirsto konjugacijos būdu per $π$ sistemą (rezonansinės formulės).', 'The positive charge is spread over the $π$ system by conjugation (resonance structures).') },
               { text: t('Jie turi daugiau alkilo pakaitų, todėl hiperkonjugacija stipresnė.', 'They have more alkyl groups, so hyperconjugation is stronger.') },
@@ -1052,7 +1075,7 @@
               prompt: t('Išdėstykite karbokatijonus nuo stabiliausio iki mažiausiai stabilaus.', 'Put the carbocations in order from most stable to least stable.'),
               kind: 'order', options,
               hint: t('Pirmiausia ieškokite konjuguotų katijonų (alilkatijono, benzilkatijono), tada skaičiuokite alkilo pakaitus.', 'Look first for conjugated cations (allyl, benzyl), then count the alkyl substituents.'),
-              solution: t('Eilė: benzilkatijonas > alilkatijonas > tretinis > antrinis > pirminis > metilkatijonas.', 'Order: benzyl > allyl > tertiary > secondary > primary > methyl.')
+              solution: t('Eilė: ' + ordLT + '.' + (parentConj ? ' Tai kurso eilė; paprasčiausias benzilo katijonas yra tarp antrinio ir tretinio, o alilo – maždaug kaip antrinis.' : ''), 'Order: ' + ordEN + '.' + (parentConj ? ' This is the course order; the parent benzyl cation lies between secondary and tertiary, and the parent allyl cation is about as stable as a secondary one.' : ''))
             },
             { prompt: reason.prompt, kind: 'choice', options: reason.options, answer: 0, hint: reason.hint, solution: reason.solution }
           ],
@@ -1457,7 +1480,7 @@
               options: [{ text: t('AE', 'AE') }, { text: t('AR', 'AR') }, { text: t('SR', 'SR') }, { text: t('AN', 'AN') }],
               answer: perox ? 1 : 0,
               hint: t('Palyginkite sąlygas su tomis, kuriose $HBr$ jungiasi per katijoną ir per radikalą.', 'Compare the conditions with those where $HBr$ adds through a cation and through a radical.'),
-              solution: perox ? t('Su peroksidais vyksta radikalinis prijungimas, AR: peroksidai sudaro $Br•$ radikalus.', 'With peroxides a radical addition, AR, takes place: peroxides make $Br•$ radicals.') : t('Be peroksidų vyksta elektrofilinis prijungimas, AE, per ' + cn.nom.lt + '.', 'Without peroxides an electrophilic addition, AE, takes place through ' + cn.nom.en + '.')
+              solution: perox ? t('Su peroksidais vyksta radikalinis prijungimas, AR: peroksidai sudaro $Br•$ radikalus.', 'With peroxides a radical addition, AR, takes place: peroxides make $Br•$ radicals.') : t('Be peroksidų vyksta elektrofilinis prijungimas, AE, per ' + cn.acc.lt + '.', 'Without peroxides an electrophilic addition, AE, takes place through ' + cn.nom.en + '.')
             },
             {
               prompt: t('Koks yra pagrindinis produktas?', 'What is the main product?'),

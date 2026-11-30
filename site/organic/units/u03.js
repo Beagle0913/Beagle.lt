@@ -172,7 +172,7 @@
             src: 'L3 p6'
           },
           {
-            p: t('1,3-Butadiene $p$ orbitalės persidengia ne tik tarp C-1 ir C-2 bei C-3 ir C-4, bet ir tarp C-2 ir C-3. Dėl šio papildomo persidengimo susidaro viena delokalizuota $π$ sistema. Benzene šešios $p$ orbitalės sudaro uždarą žiedinę sistemą, o visi $C−C$ ryšiai vienodi (0,139 nm), nes elektronų tankis pasiskirsto tolygiai.',
+            p: t('1,3-butadieno $p$ orbitalės persidengia ne tik tarp C-1 ir C-2 bei C-3 ir C-4, bet ir tarp C-2 ir C-3. Dėl šio papildomo persidengimo susidaro viena delokalizuota $π$ sistema. Benzene šešios $p$ orbitalės sudaro uždarą žiedinę sistemą, o visi $C−C$ ryšiai vienodi (0,139 nm), nes elektronų tankis pasiskirsto tolygiai.',
               'In buta-1,3-diene the $p$ orbitals overlap not only between C-1 and C-2 and between C-3 and C-4 but also between C-2 and C-3. This extra overlap gives a single delocalised $π$ system. In benzene six $p$ orbitals form a closed ring system, and all $C−C$ bonds are equal (0.139 nm) because the electron density is spread evenly.'),
             src: 'L3 p6'
           },
@@ -445,8 +445,8 @@
             ]
           },
           {
-            rule: t('Pagal kursą karbokatijonų ir radikalų stabilumas didėja šia tvarka: metilo < pirminis < antrinis < tretinis < alilo < benzilo. Alkilo grupės elektronų tankį perduoda centrui (+I efektas, hiperkonjugacija), o alilo ir benzilo dalelėse krūvis ar nesuporuotas elektronas delokalizuojasi konjuguotoje sistemoje.',
-              'In the course, the stability of carbocations and radicals grows in the order methyl < primary < secondary < tertiary < allyl < benzyl. Alkyl groups pass electron density to the centre (+I effect, hyperconjugation), and in allyl and benzyl particles the charge or unpaired electron is delocalised over a conjugated system.'),
+            rule: t('Pagal kursą karbokatijonų ir radikalų stabilumas didėja šia tvarka: metilo < pirminis < antrinis < tretinis < alilo < benzilo (radikalams alilo = benzilo). Alkilo grupės elektronų tankį perduoda centrui (+I efektas, hiperkonjugacija), o alilo ir benzilo dalelėse krūvis ar nesuporuotas elektronas delokalizuojasi konjuguotoje sistemoje.',
+              'In the course, the stability of carbocations and radicals grows in the order methyl < primary < secondary < tertiary < allyl < benzyl (for radicals allyl = benzyl). Alkyl groups pass electron density to the centre (+I effect, hyperconjugation), and in allyl and benzyl particles the charge or unpaired electron is delocalised over a conjugated system.'),
             src: 'L7 p9'
           },
           {
@@ -879,7 +879,7 @@
       {
         list: [
           t('Heterolizė: abu elektronai pas vieną atomą (jonai, pilna rodyklė). Homolizė: po vieną elektroną (radikalai, pusinė rodyklė). Sinchroninė: be jonų ir radikalų.', 'Heterolysis: both electrons go to one atom (ions, full-headed arrow). Homolysis: one electron each (radicals, half-headed arrow). Synchronous: no ions and no radicals.'),
-          t('Karbokatijonų ir radikalų stabilumas pagal kursą: benzilo > alilo > tretinis > antrinis > pirminis > metilo. Matavimai šią eilę patikslina: paprasčiausi benzilo ir alilo katijonai yra panašūs į antrinį ar tretinį, bet alilinis ar benzilinis centras stabilesnis už tos pačios klasės paprastą alkilo centrą.', 'Stability of carbocations and radicals in the course order: benzyl > allyl > tertiary > secondary > primary > methyl. Measured data refine it: the parent benzyl and allyl cations are comparable to a secondary or tertiary one, but an allylic or benzylic centre is more stable than a plain alkyl centre of the same class.'),
+          t('Stabilumas pagal kursą: katijonai: benzilo > alilo > tretinis > antrinis > pirminis > metilo; radikalai: benzilo = alilo > tretinis > antrinis > pirminis > metilo. Matavimai šią eilę patikslina: paprasčiausi benzilo ir alilo katijonai yra panašūs į antrinį ar tretinį, bet alilinis ar benzilinis centras stabilesnis už tos pačios klasės paprastą alkilo centrą.', 'Stability in the course order: cations: benzyl > allyl > tertiary > secondary > primary > methyl; radicals: benzyl = allyl > tertiary > secondary > primary > methyl. Measured data refine it: the parent benzyl and allyl cations are comparable to a secondary or tertiary one, but an allylic or benzylic centre is more stable than a plain alkyl centre of the same class.'),
           t('Nukleofilas turi laisvąją porą (duoda ją), elektrofilas turi tuščią orbitalę ar $δ+$ (priima porą).', 'A nucleophile has a lone pair (gives it); an electrophile has an empty orbital or a $δ+$ (accepts a pair).'),
           t('Nukleofiliškumas: anijonas > neutrali molekulė; periode mažėja iš kairės į dešinę ($CH3- > NH2- > HO- > F-$); grupėje žemyn didėja ($HS- > HO-$); donoriniai pakaitai jį didina; erdviniai trukdžiai mažina.', 'Nucleophilicity: anion > neutral molecule; falls from left to right in a period ($CH3- > NH2- > HO- > F-$); grows down a group ($HS- > HO-$); donor substituents raise it; steric hindrance lowers it.')
         ],
@@ -2372,7 +2372,7 @@
           const deg = (sk) => 3 - sk.h;
           // cations and radicals: an allylic or benzylic centre is only compared with a plain alkyl centre of the same or a lower degree
           // (never a parent allyl or benzyl against a secondary or tertiary alkyl one), and benzylic with allylic only at the same degree
-          const pairOk = (a, b) => (a.cls < 4 && b.cls < 4 ? true : a.cls >= 4 && b.cls >= 4 ? deg(a) === deg(b) : a.cls >= 4 ? deg(b) <= deg(a) : deg(a) <= deg(b));
+          const pairOk = (a, b) => (kind === 'radical' && a.cls >= 4 && b.cls >= 4 && a.cls !== b.cls ? false : a.cls < 4 && b.cls < 4 ? true : a.cls >= 4 && b.cls >= 4 ? deg(a) === deg(b) : a.cls >= 4 ? deg(b) <= deg(a) : deg(a) <= deg(b));
           let cls, picks;
           for (let tries = 0; tries < 500; tries++) {
             cls = ctx.shuffle([0, 1, 2, 3, 4, 5]).slice(0, 3);
@@ -2431,7 +2431,7 @@
             ],
             why: kind === 'anion'
               ? t('Karbanijono stabilumą didina krūvio delokalizacija, o alkilų +I jį mažina. Todėl alkilų eilė atvirkštinė, nei karbokatijonų.', 'The stability of a carbanion is raised by delocalisation of the charge and lowered by the +I of alkyl groups. That is why the order for alkyl groups is the reverse of that for carbocations.')
-              : t('Karbokatijonų ir radikalų stabilumas didėja didėjant alkilo grupių skaičiui, o alilinis ar benzilinis centras stabilesnis už tos pačios klasės paprastą alkilo centrą (pagal kurso eilę: metilo < pirminis < antrinis < tretinis < alilo < benzilo). Stabilesnė tarpinė dalelė susidaro lengviau, todėl šia eile paaiškinama reakcijų kryptis.', 'The stability of carbocations and radicals grows with the number of alkyl groups, and an allylic or benzylic centre is more stable than a plain alkyl centre of the same class (in the course order: methyl < primary < secondary < tertiary < allylic < benzylic). A more stable intermediate forms more readily, so this order explains the direction of reactions.'),
+              : t('Karbokatijonų ir radikalų stabilumas didėja didėjant alkilo grupių skaičiui, o alilinis ar benzilinis centras stabilesnis už tos pačios klasės paprastą alkilo centrą (pagal kurso eilę: metilo < pirminis < antrinis < tretinis < alilo < benzilo; radikalams alilo = benzilo). Stabilesnė tarpinė dalelė susidaro lengviau, todėl šia eile paaiškinama reakcijų kryptis.', 'The stability of carbocations and radicals grows with the number of alkyl groups, and an allylic or benzylic centre is more stable than a plain alkyl centre of the same class (in the course order: methyl < primary < secondary < tertiary < allylic < benzylic; for radicals allylic = benzylic). A more stable intermediate forms more readily, so this order explains the direction of reactions.'),
             src: kind === 'anion' ? 'Klein' : 'L7 p9'
           };
         }

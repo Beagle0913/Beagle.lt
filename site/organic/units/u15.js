@@ -1792,7 +1792,7 @@
         q: [
           { p: t('Benzenas paverčiamas junginiu E. Užpildykite schemą. Junginio E formulė $C11H15NO$.', 'Benzene is converted to compound E. Complete the scheme. The formula of E is $C11H15NO$.') },
           { scheme: { items: [{ smi: 'c1ccccc1' }, { arrow: '→', above: f('(CH3)3CCl, AlCl3') }] } },
-          { p: t('Toliau: A nitrinamas ($HNO3$) ir duoda B; B redukuojamas ($Fe$, $H3O+$) į C; C diazotinamas ir apdorojamas $CuCN$ (D); D hidrolizuojamas rūgštyje (E).', 'Then: A is nitrated ($HNO3$) to B; B is reduced ($Fe$, $H3O+$) to C; C is diazotised and treated with $CuCN$ (D); D is hydrolysed in acid (E).') }
+          { p: t('Toliau: A nitrinamas ($HNO3$) ir duoda B; B redukuojamas ($Fe$, $H3O+$) į C; C diazotinamas ir apdorojamas $CuCN$ (D); D dalinai hidrolizuojamas rūgštyje iki amido (E).', 'Then: A is nitrated ($HNO3$) to B; B is reduced ($Fe$, $H3O+$) to C; C is diazotised and treated with $CuCN$ (D); D is partially hydrolysed in acid to the amide (E).') }
         ],
         steps: [
           {
@@ -1822,7 +1822,7 @@
           {
             prompt: t('Koks yra E, kurio formulė $C11H15NO$?', 'What is E, whose formula is $C11H15NO$?'),
             kind: 'choice', options: [mc('CC(C)(C)c1ccc(cc1)C(N)=O'), mc('CC(C)(C)c1ccc(cc1)C(=O)O'), mc('CC(C)(C)c1ccc(cc1)C#N'), mc('CC(C)(C)c1ccc(CN)cc1')], answer: 0,
-            hint: t('Suskaičiuokite, kuriuose variantuose yra azotas ir deguonis. Ar visiška hidrolizė išlaikytų azotą?', 'Count which options contain both nitrogen and oxygen. Would complete hydrolysis keep the nitrogen?'),
+            hint: t('Suskaičiuokite, kuriuose variantuose yra azotas ir deguonis. Ar visiška hidrolizė išlaikytų azotą? Čia hidrolizė tik dalinė.', 'Count which options contain both nitrogen and oxygen. Would complete hydrolysis keep the nitrogen?'),
             solution: t('Pilna nitrilo hidrolizė duotų rūgštį $C11H14O2$ ir $NH4+$ (azoto nebūtų). Formulė $C11H15NO$ rodo dalinę hidrolizę, kuri sustoja ties amidu: 4-tret-butilbenzenkarboksamidu.', 'Complete hydrolysis of the nitrile would give the acid $C11H14O2$ and $NH4+$ (no nitrogen). The formula $C11H15NO$ points to partial hydrolysis that stops at the amide: 4-tert-butylbenzamide.')
           }
         ],

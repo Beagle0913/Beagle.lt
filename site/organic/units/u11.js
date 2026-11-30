@@ -365,8 +365,8 @@
           src: 'Klein'
         },
         {
-          rule: t('Su $HX$ pirminiai alkoholiai reaguoja pagal SN2 (viena stadija: nukleofilas atakuoja iš galinės pusės), antriniai ir tretiniai – pagal SN1 (karbokatijono stadija). Su $PBr3$ ir $SOCl2$ pirminiai ir antriniai alkoholiai reaguoja SN2 būdu (be karbokatijono, be persigrupavimo, su konfigūracijos apsivertimu). Rezultatas dažniausiai halogenalkanas su tuo pačiu skeletu, bet SN1 atveju karbokatijonas gali persigrupuoti (pvz., 3-metilbutan-2-olis + $HBr$ → 2-brom-2-metilbutanas).',
-            'With $HX$, primary alcohols react by SN2 (one step, the nucleophile attacks from the back); secondary and tertiary alcohols react by SN1 (through a carbocation). With $PBr3$ and $SOCl2$, primary and secondary alcohols react by SN2 (no carbocation, no rearrangement, inversion of configuration). The result is usually a haloalkane with the same skeleton, but in SN1 the carbocation can rearrange (e.g. 3-methylbutan-2-ol + $HBr$ → 2-bromo-2-methylbutane).'),
+          rule: t('Su $HX$ pirminiai alkoholiai reaguoja pagal SN2 (viena stadija: nukleofilas atakuoja iš galinės pusės), antriniai ir tretiniai – pagal SN1 (karbokatijono stadija). Su $PBr3$ ir $SOCl2$ (su piridinu) pirminiai ir antriniai alkoholiai reaguoja SN2 būdu (be karbokatijono, be persigrupavimo, su konfigūracijos apsivertimu). Rezultatas dažniausiai halogenalkanas su tuo pačiu skeletu, bet SN1 atveju karbokatijonas gali persigrupuoti (pvz., 3-metilbutan-2-olis + $HBr$ → 2-brom-2-metilbutanas).',
+            'With $HX$, primary alcohols react by SN2 (one step, the nucleophile attacks from the back); secondary and tertiary alcohols react by SN1 (through a carbocation). With $PBr3$ and $SOCl2$ (with pyridine), primary and secondary alcohols react by SN2 (no carbocation, no rearrangement, inversion of configuration). The result is usually a haloalkane with the same skeleton, but in SN1 the carbocation can rearrange (e.g. 3-methylbutan-2-ol + $HBr$ → 2-bromo-2-methylbutane).'),
           src: 'L11 p8, p9, p10'
         },
         { h: t('SN2: pirminiai alkoholiai', 'SN2: primary alcohols') },
@@ -793,7 +793,7 @@
         rows: [
           [t('$Na$, $K$, $NaH$', '$Na$, $K$, $NaH$'), t('alkoksidas + $H2$', 'alkoxide + $H2$'), t('rūgštinės savybės; su $NaOH$ nereaguoja', 'acidic behaviour; no reaction with $NaOH$')],
           [t('$HX$', '$HX$'), t('halogenalkanas', 'haloalkane'), t('pirminis SN2, antriniai ir tretiniai SN1', 'primary SN2, secondary and tertiary SN1')],
-          [t('$PBr3$, $SOCl2$', '$PBr3$, $SOCl2$'), t('halogenalkanas', 'haloalkane'), t('pirminiai ir antriniai, SN2 (be karbokatijono, be persigrupavimo); tretiniams netinka', 'primary and secondary, SN2 (no carbocation, no rearrangement); not used for tertiary')],
+          [t('$PBr3$, $SOCl2$ (su piridinu)', '$PBr3$, $SOCl2$ (with pyridine)'), t('halogenalkanas', 'haloalkane'), t('pirminiai ir antriniai, SN2 (be karbokatijono, be persigrupavimo); tretiniams netinka', 'primary and secondary, SN2 (no carbocation, no rearrangement); not used for tertiary')],
           [t('$H2SO4$, 140 °C', '$H2SO4$, 140 °C'), t('eteris (pirminis alkoholis)', 'ether (primary alcohol)'), t('SN2', 'SN2')],
           [t('$H2SO4$, kaitinimas', '$H2SO4$, heat'), t('alkenas (antrinis, tretinis)', 'alkene (secondary, tertiary)'), t('E1; Zaicevo taisyklė', 'E1; Zaitsev’s rule')],
           [t('1. $Na$ 2. $RX$', '1. $Na$ 2. $RX$'), t('eteris', 'ether'), t('Viljamsono sintezė, SN2; $RX$ pirminis', 'Williamson synthesis, SN2; $RX$ primary')],
@@ -1285,7 +1285,8 @@
       mirrors: ['S5.15'],
       gen(rng, ctx) {
         const { chem, react } = ctx;
-        const HALS = ['CCCBr', 'CCCCBr', 'CCCCCBr', 'CC(C)CBr', 'CCCCCCBr', 'BrCC1CCCCC1', 'CCCCI', 'CCCCCl', 'CCC(C)CBr', 'BrCC1CCCC1', 'CC(C)CCBr', 'CCCI', 'CCCCCCI', 'CCCCCCl'];
+        // no beta-branched primary halides (isobutyl, 2-methylbutyl, cyclohexylmethyl): with NaOH they give much E2, so "A = the alcohol by SN2" would not be safe
+        const HALS = ['CCCBr', 'CCCCBr', 'CCCCCBr', 'CCCCCCBr', 'CCCCI', 'CCCCCl', 'CC(C)CCBr', 'CCCI', 'CCCCCCI', 'CCCCCCl'];
         const ALKS = ['CCC=C', 'CC(C)=C', 'CC(C)=CC', 'CCCC=C', 'CCC(C)=C', 'C1=CCCCC1', 'CC1=CCCC1', 'C=C1CCCC1', 'CCCCC=C', 'CC(C)CC=C', 'CC(C)=CCC', 'CC=C', 'CCC=C(C)C', 'CCC(C)=CC', 'CC1=CCCCC1', 'C=C1CCCCC1'];
         const fromHal = rng() < 0.5;
         const OXR = ctx.pick([{ lab: 'PCC, CH2Cl2', rule: 'PCC' }, { lab: 'CrO3, H3O+', rule: 'chromic' }, { lab: 'Na2Cr2O7, H2SO4, H2O', rule: 'chromic' }]);

@@ -444,7 +444,7 @@
               [t('izobutilas', 'isobutyl'), f('$(CH3)2CHCH2–$'), t('pirminis (izobutano)', 'primary (of isobutane)')],
               [t('tret-butilas', 'tert-butyl'), f('$(CH3)3C–$'), t('tretinis (izobutano)', 'tertiary (of isobutane)')],
               [t('vinilas, alilas', 'vinyl, allyl'), f('$CH2=CH–$, $CH2=CHCH2–$'), t('iš alkeno ($sp²$ ir $sp³$ atomas)', 'from an alkene ($sp²$ and $sp³$ carbon)')],
-              [t('fenilas, benzilas', 'phenyl, benzyl'), f('$C6H5–$, $C6H5CH2–$'), t('iš benzeno ir toluenų', 'from benzene and toluene')],
+              [t('fenilas, benzilas', 'phenyl, benzyl'), f('$C6H5–$, $C6H5CH2–$'), t('iš benzeno ir tolueno', 'from benzene and toluene')],
               [t('acetilas, benzoilas', 'acetyl, benzoyl'), f('$CH3CO–$, $C6H5CO–$'), t('iš rūgščių (acilo radikalai)', 'from acids (acyl radicals)')]
             ]
           },
@@ -805,7 +805,7 @@
               [{ smi: 'CC(=O)CC(O)=O' }, t('acetilacto rūgštis (acetilacetatai)', 'acetoacetic acid (acetoacetates)'), t('3-oksobutano rūgštis', '3-oxobutanoic acid')],
               [{ smi: 'OC(=O)CC(=O)C(O)=O' }, t('oksalilacto rūgštis (oksalilacetatai)', 'oxaloacetic acid (oxaloacetates)'), t('2-oksobutano dirūgštis', '2-oxobutanedioic acid')],
               [{ smi: 'OC(=O)CCC(=O)C(O)=O' }, t('α-ketoglutaro rūgštis (α-ketoglutaratai)', 'α-ketoglutaric acid (α-ketoglutarates)'), t('2-oksopentano dirūgštis', '2-oxopentanedioic acid')],
-              [{ smi: 'OC(=O)CC(O)(CC(O)=O)C(O)=O' }, t('citrinų rūgštis (citratai)', 'citric acid (citrates)'), t('2-hidroksipropan-1,2,3-trikarboksirūgštis', '2-hydroxypropane-1,2,3-tricarboxylic acid')]
+              [{ smi: 'OC(=O)CC(O)(CC(O)=O)C(O)=O' }, t('citrinų rūgštis (citratai)', 'citric acid (citrates)'), t('2-hidroksi-1,2,3-propantrikarboksirūgštis', '2-hydroxypropane-1,2,3-tricarboxylic acid')]
             ]
           },
           src: 'S1.14, T p12'

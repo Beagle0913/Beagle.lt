@@ -511,7 +511,7 @@
       top: topKind === 'benzyl'
         ? t('Nesuporuotas elektronas delokalizuojamas per benzeno žiedą (konjugacija).', 'The unpaired electron is delocalised over the benzene ring (conjugation).')
         : t('Nesuporuotas elektronas delokalizuojamas per $C=C$ ryšį (konjugacija).', 'The unpaired electron is delocalised over the $C=C$ bond (conjugation).'),
-      tert: t('Radikalo centras turi tris alkilgrupes: hiperkonjugacija ir erdviniai trukdžiai jį stabilizuoja labiausiai.', 'The radical centre carries three alkyl groups: hyperconjugation and steric hindrance stabilise it the most.'),
+      tert: t('Radikalo centras turi tris alkilgrupes: hiperkonjugacija jį stabilizuoja labiausiai.', 'The radical centre carries three alkyl groups: hyperconjugation stabilises it the most.'),
       sec: t('Radikalo centras turi dvi alkilgrupes, todėl hiperkonjugacija stipresnė nei pirminio radikalo ar metilradikalo.', 'The radical centre carries two alkyl groups, so hyperconjugation is stronger than in a primary or methyl radical.'),
       prim: t('Radikalo centras turi vieną alkilgrupę ir gauna hiperkonjugacijos stabilizaciją, kurios metilradikalas neturi.', 'The radical centre has one alkyl group and gets hyperconjugation that the methyl radical lacks.')
     };
@@ -529,8 +529,8 @@
         hint: t('Nupieškite radikalą ir paklauskite, su kuo gali sąveikauti jo nesuporuotas elektronas.', 'Draw the radical and ask what its unpaired electron can interact with.'),
         solution: reasons[topCat]
       }],
-      why: t('Radikalą stabilizuoja konjugacija (aliltipo ir benziltipo), hiperkonjugacija su gretimų alkilgrupių C–H ryšiais ir erdviniai trukdžiai. Todėl eilė: benzil- = alil- > tretinis > antrinis > pirminis > metil-.',
-        'A radical is stabilised by conjugation (allylic and benzylic), by hyperconjugation with the C–H bonds of neighbouring alkyl groups and by steric hindrance. The order is therefore benzyl = allyl > tertiary > secondary > primary > methyl.'),
+      why: t('Radikalą stabilizuoja konjugacija (aliltipo ir benziltipo), hiperkonjugacija su gretimų alkilgrupių C–H ryšiais. Todėl eilė: benzil- = alil- > tretinis > antrinis > pirminis > metil-.',
+        'A radical is stabilised by conjugation (allylic and benzylic), by hyperconjugation with the C–H bonds of neighbouring alkyl groups. The order is therefore benzyl = allyl > tertiary > secondary > primary > methyl.'),
       src: 'L6 p16'
     };
   }
@@ -830,7 +830,7 @@
         { h: t('Kas stabilizuoja radikalą', 'What stabilises a radical') },
         {
           list: [
-            t('Erdviniai trukdžiai: kuo sunkiau pasiekiamas radikalo centras, tuo radikalas mažiau reaktingas.', 'Steric hindrance: the harder the radical centre is to reach, the less reactive the radical.'),
+            t('Erdviniai trukdžiai: kuo sunkiau pasiekiamas radikalo centras, tuo radikalas mažiau reaktingas (ilgiau gyvuoja); erdviniai trukdžiai radikalo energijos nemažina.', 'Steric hindrance: the harder the radical centre is to reach, the less reactive the radical (it lives longer); steric hindrance does not lower the energy of the radical.'),
             t('Konjugacija: aliltipo ir benziltipo radikalų nesuporuotas elektronas delokalizuotas per $π$ sistemą.', 'Conjugation: in allylic and benzylic radicals the unpaired electron is delocalised over a $π$ system.'),
             t('Hiperkonjugacija: nesuporuotas elektronas sąveikauja su gretimų $C-H$ ryšių σ orbitalėmis.', 'Hyperconjugation: the unpaired electron interacts with the σ orbitals of adjacent $C-H$ bonds.')
           ],
@@ -955,7 +955,7 @@
             steps: [
               [{ p: t('Skirtingų vandenilių yra keturios rūšys: grandinės galų metilo grupių, $CH2$ grupių, tretinio $CH$ atomo ir metilo pakaito.', 'There are four kinds of hydrogen: those of the end methyls of the chain, of the $CH2$ groups, of the tertiary $CH$ and of the methyl substituent.') }],
               [{ p: t('Chloras beveik nesirenka, todėl susidaro keturi monochlorinti izomerai.', 'Chlorine hardly chooses, so four monochloro isomers form.') },
-                { mol: [{ smi: 'ClCCC(C)CC', name: t('1-chlor-3-metilpentanas', '1-chloro-3-methylpentane') }, { smi: 'CC(Cl)C(C)CC', name: t('2-chlor-3-metilpentanas', '2-chloro-3-methylpentane') }, { smi: 'CCC(C)(Cl)CC', name: t('3-chlor-3-metilpentanas', '3-chloro-3-methylpentane') }, { smi: 'CCC(CC)CCl', name: t('3-chlormetilpentanas', '3-(chloromethyl)pentane') }] }],
+                { mol: [{ smi: 'ClCCC(C)CC', name: t('1-chlor-3-metilpentanas', '1-chloro-3-methylpentane') }, { smi: 'CC(Cl)C(C)CC', name: t('2-chlor-3-metilpentanas', '2-chloro-3-methylpentane') }, { smi: 'CCC(C)(Cl)CC', name: t('3-chlor-3-metilpentanas', '3-chloro-3-methylpentane') }, { smi: 'CCC(CC)CCl', name: t('3-(chlormetil)pentanas', '3-(chloromethyl)pentane') }] }],
               [{ p: t('Bromas pasirenka stabiliausią radikalą, tretinį, todėl vyrauja:', 'Bromine picks the most stable radical, the tertiary one, so the main product is:') },
                 { mol: { smi: 'CCC(C)(Br)CC', name: t('3-brom-3-metilpentanas', '3-bromo-3-methylpentane') } }]
             ]
@@ -1071,13 +1071,13 @@
         },
         { h: t('Autooksidacija: SR reakcija su $O2$', 'Autoxidation: an SR reaction with $O2$') },
         {
-          p: t('Deguonies molekulė yra biradikalas •O–O•. Kai alkanas kaitinamas su oru (150–200 °C, 30–90 atm), deguonis atplėšia vandenilį: susidaro alkilradikalas, kuris su $•OOH$ duoda hidroperoksidą. Šis skyla, nutrūkstant $C-C$ ryšiui, ir susidaro alkoholis bei aldehidas, kurie toliau oksiduojami į rūgštį. Taip iš butano pramonėje gaunama etano rūgštis (acto rūgštis).',
-            'The oxygen molecule is a biradical •O–O•. When an alkane is heated with air (150–200 °C, 30–90 atm), oxygen removes a hydrogen: an alkyl radical forms and combines with $•OOH$ to give a hydroperoxide. It cleaves with breaking of a $C-C$ bond into an alcohol and an aldehyde, which are oxidised further to the acid. This is how ethanoic (acetic) acid is made from butane.'),
+          p: t('Deguonies molekulė yra biradikalas •O–O•. Kai alkanas kaitinamas su oru (150–200 °C, 30–90 atm), deguonis atplėšia vandenilį: susidaro alkilradikalas $R•$; jis su $O2$ duoda peroksiradikalą $ROO•$, o šis iš kitos alkano molekulės atplėšia vandenilį ir virsta hidroperoksidu $ROOH$ (vėl susidaro $R•$). Šis skyla, nutrūkstant $C-C$ ryšiui, ir susidaro alkoholis bei aldehidas, kurie toliau oksiduojami į rūgštį. Taip iš butano pramonėje gaunama etano rūgštis (acto rūgštis).',
+            'The oxygen molecule is a biradical •O–O•. When an alkane is heated with air (150–200 °C, 30–90 atm), oxygen removes a hydrogen: an alkyl radical $R•$ forms; it adds $O2$ to give a peroxyl radical $ROO•$, which removes a hydrogen from another alkane molecule and becomes the hydroperoxide $ROOH$ (forming $R•$ again). It cleaves with breaking of a $C-C$ bond into an alcohol and an aldehyde, which are oxidised further to the acid. This is how ethanoic (acetic) acid is made from butane.'),
           src: 'L6 p19'
         },
         {
           scheme: {
-            items: [{ smi: 'CCCC' }, { arrow: '→', above: f('O2') }, { smi: 'CC[CH]C' }, { arrow: '→', above: f('•OOH') }, { smi: 'CCC(C)OO', name: t('hidroperoksidas', 'hydroperoxide') }]
+            items: [{ smi: 'CCCC' }, { arrow: '→', above: f('O2') }, { smi: 'CC[CH]C' }, { arrow: '→', above: t('O2, tada RH', 'O2, then RH') }, { smi: 'CCC(C)OO', name: t('hidroperoksidas', 'hydroperoxide') }]
           },
           src: 'L6 p19'
         },
@@ -1399,7 +1399,7 @@
         options: [{ mol: { smi: 'CCC(C)OO' } }, { mol: { smi: 'CCCCOO' } }],
         answer: 0,
         hint: t('Kuris radikalas susidaro greičiau: pirminis ar antrinis?', 'Which radical forms faster: the primary or the secondary one?'),
-        solution: t('Greičiau susidaro antrinis radikalas, todėl $OOH$ jungiasi prie antrinio atomo: butan-2-ilo hidroperoksidas.', 'The secondary radical forms faster, so $OOH$ ends up on the secondary carbon: the butan-2-yl hydroperoxide.')
+        solution: t('Greičiau susidaro antrinis radikalas, todėl $O2$ jungiasi prie antrinio atomo ($ROO•$), o šis atplėšia vandenilį iš kito alkano: butan-2-ilo hidroperoksidas.', 'The secondary radical forms faster, so $O2$ adds at the secondary carbon ($ROO•$), which removes a hydrogen from another alkane: the butan-2-yl hydroperoxide.')
       }, {
         prompt: t('Šildomas hidroperoksidas skyla. Kokie du produktai susidaro?', 'The hydroperoxide cleaves on heating. Which two products form?'),
         kind: 'choice',
@@ -1657,14 +1657,14 @@
         prompt: t('Kuris paaiškinimas teisingas?', 'Which explanation is correct?'),
         kind: 'choice',
         options: [
-          { text: t('Hiperkonjugacija: tretinį radikalą stabilizuoja daugiau gretimų alkilgrupių ($C-H$ ryšių), be to, jis erdviškai užstotas.', 'Hyperconjugation: the tertiary radical is stabilised by more neighbouring alkyl groups ($C-H$ bonds), and it is sterically shielded.') },
+          { text: t('Hiperkonjugacija: tretinį radikalą stabilizuoja daugiau gretimų alkilgrupių ($C-H$ ryšių).', 'Hyperconjugation: the tertiary radical is stabilised by more neighbouring alkyl groups ($C-H$ bonds).') },
           { text: t('Tretinis radikalas turi daugiau nesuporuotų elektronų.', 'The tertiary radical has more unpaired electrons.') },
           { text: t('Tretinis radikalas plokščias, o etilradikalas – piramidinis, todėl pirmasis stabilesnis.', 'The tertiary radical is planar and the ethyl radical pyramidal, so the first is more stable.') },
           { text: t('Tretinis radikalas gali sudaryti rezonansines formules su $π$ ryšiu.', 'The tertiary radical can form resonance structures with a $π$ bond.') }
         ],
         answer: 0,
         hint: t('Palyginkite, kiek alkilgrupių prijungta prie radikalo atomo.', 'Compare how many alkyl groups are attached to the radical carbon.'),
-        solution: t('Nesuporuotas elektronas sąveikauja su gretimų $C-H$ ryšių orbitalėmis: tretinis radikalas turi tris tokias grupes, pirminis – vieną. Hiperkonjugacija kartu su erdviniais trukdžiais didina stabilumą.', 'The unpaired electron interacts with the orbitals of neighbouring $C-H$ bonds: a tertiary radical has three such groups, a primary one has one. Hyperconjugation together with steric hindrance raises the stability.')
+        solution: t('Nesuporuotas elektronas sąveikauja su gretimų $C-H$ ryšių orbitalėmis: tretinis radikalas turi tris tokias grupes, pirminis – vieną. Hiperkonjugacija didina stabilumą.', 'The unpaired electron interacts with the orbitals of neighbouring $C-H$ bonds: a tertiary radical has three such groups, a primary one has one. Hyperconjugation raises the stability.')
       }],
       why: t('Alkilgrupių skaičius prie radikalo atomo lemia hiperkonjugaciją, todėl stabilumas didėja nuo metilo link tretinio.', 'The number of alkyl groups on the radical carbon sets hyperconjugation, so stability rises from methyl to tertiary.'),
       src: 'L6 p17'

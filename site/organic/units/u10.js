@@ -738,8 +738,8 @@
             src: 'L10 p25'
           },
           {
-            scheme: { items: [{ smi: 'CC=C(Br)C' }, { plus: true }, { smi: '[OH-]' }, { arrow: '→', below: t('koncentruotas šarmas', 'concentrated alkali') }, { smi: 'CC#CC' }, { plus: true }, { smi: '[Br-]' }, { plus: true }, { smi: 'O' }] },
-            caption: t('Halogenalkenas su H prie $C=C$ ir koncentruotas šarmas: HX atskyla, susidaro alkinas.', 'A haloalkene with H on the $C=C$ and concentrated alkali: HX is lost and an alkyne forms.'),
+            scheme: { items: [{ smi: 'CC=C(Br)C' }, { plus: true }, { smi: '[OH-]' }, { arrow: '→', below: t('NaNH2 arba KOH (~200 °C)', 'NaNH2 or KOH at about 200 °C') }, { smi: 'CC#CC' }, { plus: true }, { smi: '[Br-]' }, { plus: true }, { smi: 'O' }] },
+            caption: t('Halogenalkenas su H prie $C=C$ ir labai stipri bazė ($NaNH2$ arba $KOH$ ~200 °C temperatūroje): HX atskyla, susidaro alkinas.', 'A haloalkene with H on the $C=C$ and a very strong base ($NaNH2$ or $KOH$ at about 200 °C): HX is lost and an alkyne forms.'),
             src: 'L10 p25'
           },
           {
@@ -1061,7 +1061,8 @@
           const { react, name } = ctx;
           let pick = null;
           for (let tries = 0; tries < 80 && !pick; tries++) {
-            const g = ctx.pick(PRIM);
+            // isobutyl (CC(C)C) is left out: a beta-branched primary halide gives much E2 with the basic nucleophiles of the list
+            const g = ctx.pick(PRIM.filter((x) => x.p !== 'CC(C)C'));
             const X = ctx.pick(['Cl', 'Br', 'I']);
             const nuKey = ctx.pick(Object.keys(NUC));
             if (nuKey === 'I' && X === 'I') continue;
@@ -1922,8 +1923,10 @@
             if (!seenC.has(k)) { seenC.add(k); prodOpts.push({ mol: { smi: x } }); }
           });
           if (prodOpts.length < 3) return null;
-          const above = scen === 'strong' ? STRONG[nuKey].f : scen === 'good' ? GOOD[nuKey] : WEAK[nuKey].f;
-          const below = scen === 'strong' ? STRONG[nuKey].s : scen === 'good' ? '(CH3)2SO' : WEAK[nuKey].s;
+          // hydroxide: aqueous NaOH for a primary halide (SN2); the course's clear elimination conditions (KOH, ethanol, heating) for secondary and tertiary. Mixed NaOH / H2O / C2H5OH gives both products.
+          const strongCond = nuKey === 'OH' ? (cls === 'primary' ? { f: 'NaOH', s: 'H2O' } : { f: 'KOH', s: 'C2H5OH, t°' }) : STRONG[nuKey];
+          const above = scen === 'strong' ? strongCond.f : scen === 'good' ? GOOD[nuKey] : WEAK[nuKey].f;
+          const below = scen === 'strong' ? strongCond.s : scen === 'good' ? '(CH3)2SO' : WEAK[nuKey].s;
           const clsLt = { primary: 'pirminis', secondary: 'antrinis', tertiary: 'tretinis' }[cls];
           const clsEn = cls;
           const steps = [
@@ -2220,11 +2223,11 @@
           },
           {
             id: 'u10.unreact.4',
-            q: [{ p: t('1-brompropenas veikiamas koncentruotu šarmų tirpalu.', '1-bromopropene is treated with a concentrated alkali solution.') }, { scheme: { items: [{ smi: 'CC=CBr', name: t('1-brompropenas', '1-bromopropene') }, { arrow: '→', above: f('NaOH') }] } }],
+            q: [{ p: t('1-brompropenas veikiamas labai stipria baze.', '1-bromopropene is treated with a very strong base.') }, { scheme: { items: [{ smi: 'CC=CBr', name: t('1-brompropenas', '1-bromopropene') }, { arrow: '→', above: t('NaNH2 arba KOH (~200 °C)', 'NaNH2 or KOH at about 200 °C') }] } }],
             steps: [cho(t('Kas susidaro?', 'What forms?'), [mo('CC#C'), mo('C=C=C'), mo('CC=CO'), mo('CCC#N')], 0,
               t('Ką stipri bazė gali atplėšti nuo kito dvigubojo ryšio atomo?', 'What can a strong base remove from the other carbon of the double bond?'),
               [{ p: t('Bazė atplėšia vandenilį nuo kito $C=C$ atomo, o bromidas išeina; dvigubasis ryšys virsta trigubuoju.', 'The base removes the hydrogen from the other $C=C$ carbon and bromide leaves; the double bond becomes a triple bond.') }, { mol: { smi: 'CC#C', name: t('propinas', 'propyne') } }])],
-            why: t('Halogenalkenas su vandeniliu prie dvigubojo ryšio koncentruotame šarme eliminuojasi į alkiną: tai dehidrohalogeninimas: atskeliamas HX ir dvigubasis ryšys virsta trigubuoju.', 'A haloalkene with hydrogen on the double bond eliminates in concentrated alkali to an alkyne: this is dehydrohalogenation: HX is lost and the double bond becomes a triple bond.'),
+            why: t('Halogenalkenas su vandeniliu prie dvigubojo ryšio su labai stipria baze ($NaNH2$ arba $KOH$ ~200 °C temperatūroje) eliminuojasi į alkiną: tai dehidrohalogeninimas: atskeliamas HX ir dvigubasis ryšys virsta trigubuoju.', 'A haloalkene with hydrogen on the double bond eliminates to an alkyne with a very strong base ($NaNH2$ or $KOH$ at about 200 °C): this is dehydrohalogenation: HX is lost and the double bond becomes a triple bond.'),
             src: 'L10 p25',
             claims: [{ formula: ['CC#C', 'C3H4'] }]
           },

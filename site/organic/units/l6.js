@@ -535,7 +535,7 @@
           },
           {
             id: 'l6.order.8',
-            q: [{ p: t('Gaunate absoliutų etanolį chemiškai.', 'You make absolute ethanol chemically.') }],
+            q: [{ p: t('Bandote nusausinti etanolį bevandeniu $CuSO4$ ir pamatyti, ar jame yra vandens.', 'You try to dry ethanol with anhydrous $CuSO4$ and to see whether it contains water.') }],
             steps: [ord(
               t('Išdėstykite veiksmus teisinga tvarka.', 'Put the actions in the right order.'),
               [
@@ -546,9 +546,9 @@
                 ['Atsargiai nupilti etanolį nuo nuosėdų', 'Carefully pour the ethanol off the solid']
               ],
               t('Milteliai turi būti sausi iki pat pradžios.', 'The powder must be dry right from the start.'),
-              t('Pirmiausia sausas vandens surišėjas ir etanolis, tada supurtymas, kad kontaktas būtų pilnas, galiausiai nupilamas gryniausias skystis.', 'The dry water binder and ethanol come first, then shaking so that contact is complete, and finally the dried liquid is poured off.')
+              t('Pirmiausia sausas vandens surišėjas ir etanolis, tada supurtymas, kad kontaktas būtų pilnas, galiausiai nupilamas nusausintas etanolis (absoliutus jis netampa).', 'The dry water binder and ethanol come first, then shaking so that contact is complete, and finally the dried (not absolute) ethanol is poured off.')
             )],
-            why: t('Absoliutaus etanolio negalima gauti distiliuojant (azeotropas), todėl vanduo surišamas kristalhidratu ir tik tada skystis atskiriamas.', 'Absolute ethanol cannot be made by distillation (azeotrope), so the water is bound as a crystal hydrate and only then the liquid is separated.'),
+            why: t('Etanolio negalima nusausinti distiliuojant (azeotropas), todėl vanduo surišamas kristalhidratu ir tik tada skystis atskiriamas; $CuSO4$ nusausina etanolį ir parodo vandenį, bet absoliutaus etanolio negauname (jam reikia $CaO$).', 'Ethanol cannot be dried by distillation (azeotrope), so the water is bound as a crystal hydrate and only then the liquid is separated; $CuSO4$ dries ethanol and shows water, but does not give absolute ethanol (that needs $CaO$).'),
             src: 'LW6 p1'
           }
         ]
@@ -1408,7 +1408,7 @@
           },
           {
             id: 'l6.apparatus.7',
-            q: [{ p: t('Lydalą (ftalio anhidridas su fenoliu) kaitinate pasvirusiame mėgintuvėlyje, liečiančiame elektrinės viryklės paviršių, kartais apvyniotame folija.', 'You heat the melt (phthalic anhydride with phenol) in a tilted tube that touches the hot-plate surface, sometimes wrapped in foil.') }],
+            q: [{ p: t('Eteno gavimo reakcijos mišinį (etanolis su koncentruota $H2SO4$) kaitinate pasvirusiame mėgintuvėlyje, liečiančiame elektrinės viryklės paviršių, kartais apvyniotame folija.', 'You heat the ethene reaction mixture (ethanol with concentrated $H2SO4$) in a tilted tube that touches the hot-plate surface, sometimes wrapped in foil.') }],
             steps: [ch(t('Kam naudojama folija?', 'What is the foil for?'),
               [
                 ['Šilumai perduoti: mėgintuvėlis įkaista greičiau ir tolygiau.', 'To conduct heat: the tube heats faster and more evenly.'],

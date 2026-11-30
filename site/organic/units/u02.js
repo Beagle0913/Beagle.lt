@@ -1436,23 +1436,23 @@
               kind: 'match',
               answer: { left: [{ mol: { smi: 'CS', caption: t('metantiolis', 'methanethiol') } }, { mol: { smi: 'CS(C)=O', caption: t('dimetilsulfoksidas', 'dimethyl sulfoxide') } }, { mol: { smi: 'CS(=O)(=O)O', caption: t('metansulfonrūgštis', 'methanesulfonic acid') } }], right: [ft('2'), ft('4'), ft('6')], pairs: [0, 1, 2] },
               hint: t('Suskaičiuokite ryšių linijas prie sieros: dvigubasis ryšys duoda dvi.', 'Count the bond lines at sulfur: a double bond gives two.'),
-              solution: t('Tiolyje 2 viengubieji ryšiai; sulfokside viengubieji su $C$ ir du ryšiai, iš viso 4; sulfonrūgštyje du dvigubieji ir du viengubieji: 6.', 'The thiol has 2 single bonds; the sulfoxide has two single bonds and the S=O double bond, 4 in all; the sulfonic acid has two double and two single bonds: 6.')
+              solution: t('Tiolyje 2 viengubieji ryšiai; sulfokside du viengubieji ryšiai su $C$ ir dvigubasis $S=O$ ryšys, iš viso 4; sulfonrūgštyje du dvigubieji ir du viengubieji: 6.', 'The thiol has 2 single bonds; the sulfoxide has two single bonds and the S=O double bond, 4 in all; the sulfonic acid has two double and two single bonds: 6.')
             },
             {
               prompt: t('Kodėl siera gali sudaryti daugiau ryšių, nei leidžia oktetas, o deguonis – ne?', 'Why can sulfur form more bonds than the octet allows, while oxygen cannot?'),
               kind: 'choice',
               options: [
-                tx('Siera turi laisvų 3d orbitalių, į kurias gali būti pakelti elektronai.', 'Sulfur has vacant 3d orbitals to which electrons can be promoted.'),
+                tx('Pagal kurso aiškinimą: siera turi laisvų 3d orbitalių, į kurias gali būti pakelti elektronai.', 'By the course’s explanation: sulfur has vacant 3d orbitals to which electrons can be promoted.'),
                 tx('Siera elektroneigiamesnė už deguonį.', 'Sulfur is more electronegative than oxygen.'),
                 tx('Siera turi mažiau valentinių elektronų.', 'Sulfur has fewer valence electrons.'),
                 tx('Siera yra metalas.', 'Sulfur is a metal.')
               ],
               answer: 0,
               hint: t('Pagalvokite apie sluoksnį, kuriame yra sieros valentiniai elektronai, palyginti su deguonimi.', 'Think of the shell that holds the valence electrons of sulfur compared with oxygen.'),
-              solution: t('Antro periodo deguonis turi tik 2s ir 2p orbitales, trečio periodo siera dar ir 3d. Todėl sužadinta siera gali turėti 4 ar 6 nesuporuotus elektronus.', 'Oxygen, in period 2, has only 2s and 2p orbitals; sulfur, in period 3, also has 3d. So excited sulfur can have 4 or 6 unpaired electrons.')
+              solution: t('Pagal kurso aiškinimą: antro periodo deguonis turi tik 2s ir 2p orbitales, trečio periodo siera dar ir 3d. Todėl sužadinta siera gali turėti 4 ar 6 nesuporuotus elektronus.', 'By the course’s explanation: oxygen, in period 2, has only 2s and 2p orbitals; sulfur, in period 3, also has 3d. So excited sulfur can have 4 or 6 unpaired electrons.')
             }
           ],
-          why: t('Oktetų taisyklė galioja C, N, O ir F (antras periodas). Trečio periodo S ir P dėl 3d orbitalių gali turėti daugiau nei 8 elektronus.', 'The octet rule holds for C, N, O and F (period 2). S and P of period 3 can hold more than 8 electrons because of their 3d orbitals.'),
+          why: t('Oktetų taisyklė galioja C, N, O ir F (antras periodas). Pagal kurso aiškinimą, trečio periodo S ir P dėl 3d orbitalių gali turėti daugiau nei 8 elektronus.', 'The octet rule holds for C, N, O and F (period 2). By the course’s explanation, S and P of period 3 can hold more than 8 electrons because of their 3d orbitals.'),
           src: 'L2 p22, p23', claims: [{ formula: ['CS', 'CH4S'] }, { formula: ['CS(C)=O', 'C2H6OS'] }, { formula: ['CS(=O)(=O)O', 'CH4O3S'] }]
         },
         {

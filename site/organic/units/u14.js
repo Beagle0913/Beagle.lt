@@ -357,14 +357,15 @@
     const options = positions.map((p) => ({ mol: { smi: mk(p) } }));
     const answer = positions.map((p, i) => (p === 4 || p === 5 ? i : -1)).filter((i) => i >= 0);
     const GREEK = { 2: 'α', 3: 'β', 4: 'γ', 5: 'δ', 6: 'ε' };
+    const other = positions.filter((p) => p !== 4 && p !== 5);   // only the acids actually shown
     return {
       q: [{ p: t('Čia pavaizduotos keturios hidroksirūgštys su ' + L + ' anglies atomų grandine. Jos šildomos rūgščioje terpėje.', 'Four hydroxy acids with a chain of ' + L + ' carbons are shown. They are warmed in acidic solution.') }],
       steps: [{
         prompt: t('Pažymėkite rūgštis, iš kurių lengvai susidaro stabilus laktonas.', 'Pick the acids that readily form a stable lactone.'),
         kind: 'multi', options, answer,
         hint: t('Suskaičiuokite žiedo narius, kurie susidarytų uždarant žiedą, įskaitant deguonį. Stabilūs tik 5 ir 6 narių žiedai.', 'Count the ring members that would result from closing the ring, including the oxygen. Only 5- and 6-membered rings are stable.'),
-        solution: t('Laktonas stabilus, kai OH yra γ (4-) ar δ (5-) padėtyje: žiedas turi 5 ar 6 narius. Šio rinkinio padėtys: ' + positions.map((p) => p + ' (' + GREEK[p] + ')').join(', ') + '. α ir β rūgštys duotų 3 ir 4 narių žiedus, o ε – 7 narių.',
-          'A lactone is stable when the OH is in the γ (4-) or δ (5-) position: the ring has 5 or 6 members. Positions in this set: ' + positions.map((p) => p + ' (' + GREEK[p] + ')').join(', ') + '. α and β acids would give 3- and 4-membered rings, an ε acid a 7-membered ring.')
+        solution: t('Laktonas stabilus, kai OH yra γ (4-) ar δ (5-) padėtyje: žiedas turi 5 ar 6 narius. Šio rinkinio padėtys: ' + positions.map((p) => p + ' (' + GREEK[p] + ')').join(', ') + '. Kitos rūgštys duotų netinkamus žiedus: ' + other.map((p) => GREEK[p] + ' – ' + (p + 1) + ' narių').join(', ') + '.',
+          'A lactone is stable when the OH is in the γ (4-) or δ (5-) position: the ring has 5 or 6 members. Positions in this set: ' + positions.map((p) => p + ' (' + GREEK[p] + ')').join(', ') + '. The other acids would give unsuitable rings: ' + other.map((p) => GREEK[p] + ' – ' + (p + 1) + '-membered').join(', ') + '.')
       }],
       why: t('Laktono žiedas stabilus tik su 5 ar 6 nariais. Todėl γ- ir δ-hidroksirūgštys ciklizuojasi, α-hidroksirūgštys sudaro laktidus (dviejų molekulių ciklinį diesterį), o β-hidroksirūgštys dehidratuojasi iki nesočiųjų rūgščių.',
         'A lactone ring is stable only with 5 or 6 members. So γ- and δ-hydroxy acids cyclise, α-hydroxy acids form lactides (a cyclic diester of two molecules) and β-hydroxy acids dehydrate to unsaturated acids.'),
