@@ -15,11 +15,11 @@ site/                       everything served at beagle.lt, and nothing else
     index.html  trainer.css  js/…  README.md
   organic/                  the organic chemistry trainer
     index.html  trainer.css  js/…  units/…  README.md
-  english/                  the English trainer ("Clone a gene" vocabulary lesson; English only)
+  english/                  the English trainer ("Word bank" final test practice and the "Clone a gene" lesson; English only)
     index.html  trainer.css  js/…  README.md
 tests/
   organic/                  the organic trainer's tests (engine, units, content checks)
-  english/                  the English trainer's tests (lesson content, engine, pictures, interface)
+  english/                  the English trainer's tests (Word bank content, engine and interface; lesson content, engine, pictures, interface)
   math/test.js              the trainer's test suite, moved out of the served folder
   site/                     tests for the shared script and the pages
 .github/workflows/deploy.yml   run the tests, then publish site/
