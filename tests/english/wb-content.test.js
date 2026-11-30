@@ -14,8 +14,9 @@ test('there is content, and ids are unique', () => {
     assert.match(s.id, /^\d\.\d-\d$/, s.id);
     assert.ok(!ids.has(s.id), 'duplicate id ' + s.id);
     ids.add(s.id);
-    for (const [n, i] of s.items.entries()) {
-      assert.equal(i.id, s.id + '-' + String(n + 1).padStart(2, '0'), 'item id ' + i.id);
+    for (const i of s.items) {
+      // not necessarily 01..NN: a reworded sentence with a new answer gets a new number, ids are never reused
+      assert.ok(i.id.startsWith(s.id + '-') && /^\d\d$/.test(i.id.slice(s.id.length + 1)), 'item id ' + i.id);
       assert.ok(!ids.has(i.id), 'duplicate id ' + i.id);
       ids.add(i.id);
     }
