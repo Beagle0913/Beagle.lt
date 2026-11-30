@@ -248,3 +248,82 @@ test('broken saved data and no gaps in the way: the page still starts', () => {
   assert.ok(rows(t.app).length > 0);
   assert.equal(findAll(t.app, cls('rev')).length, 0);
 });
+
+/* ---------- the final test ---------- */
+const startTestBtn = (t) => btnText(t.app, 'Final test');
+const heading = (t) => findAll(t.app, (e) => e.localName === 'h1')[0].textContent;
+
+test('the Start screen has a Final test button above Review mistakes', () => {
+  const WB = start().ENG.WB;
+  const set = WB.allSets()[0];
+  const raw = JSON.stringify({ best: {}, missed: [set.items[2].id] });
+  const t = start({ stored: { 'beagle-english-v1': raw } });
+  const btns = findAll(t.app, (e) => e.localName === 'button').map((b) => b.textContent);
+  assert.ok(btns.indexOf('Final test') >= 0);
+  assert.ok(btns.indexOf('Final test') < btns.indexOf('Review mistakes (1)'));
+});
+
+test('a test: part header, bank size, answers kept between parts, no Check, no feedback', () => {
+  const t = start();
+  const WB = t.ENG.WB;
+  startTestBtn(t).click();
+  assert.ok(heading(t).startsWith('Final test · Part 1 of 5'));
+  assert.equal(btnText(t.app, 'Check'), undefined);
+  assert.equal(btnText(t.app, 'Show answers'), undefined);
+  assert.equal(btnText(t.app, '← Previous part'), undefined);
+  const s = screen(t);
+  assert.equal(s.length, 6);
+  const set = WB.allSets().find((x) => x.items.includes(s[0].item));
+  assert.equal(bankWords(t.app).length, WB.bankOf(set).length);
+  const w = s[0].item.answer;
+  wordBtn(t.app, w).click();
+  s[0].gap.click();
+  btnText(t.app, 'Next part →').click();
+  assert.ok(heading(t).startsWith('Final test · Part 2 of 5'));
+  assert.ok(heading(t).includes('Ch 3 '));
+  btnText(t.app, '← Previous part').click();
+  assert.ok(heading(t).startsWith('Final test · Part 1 of 5'));
+  const again = screen(t).find((x) => x.item.id === s[0].item.id);
+  assert.equal(again.gap.textContent, w);
+  assert.equal(findAll(t.app, cls('right')).length + findAll(t.app, cls('wrong')).length, 0);
+});
+
+test('submitting: empty gaps ask first; the results show score, chapter lines; best is saved; Start shows it', () => {
+  const asked = [];
+  let answer = false;
+  const t = start({ confirm: (m) => { asked.push(m); return answer; } });
+  startTestBtn(t).click();
+  for (let i = 0; i < 4; i++) { fillAll(t); btnText(t.app, 'Next part →').click(); }
+  fillAll(t, new Set([screen(t)[0].item.id]));        // part 5: one gap left empty
+  assert.equal(btnText(t.app, 'Next part →'), undefined);
+  btnText(t.app, 'Submit test').click();
+  assert.equal(asked.length, 1);
+  assert.ok(asked[0].includes('1 gap is empty'));
+  assert.equal(findAll(t.app, cls('score')).length, 0, 'declined: still in the test');
+  answer = true;
+  btnText(t.app, 'Submit test').click();
+  assert.equal(findAll(t.app, cls('score'))[0].textContent, 'Score: 29 / 30');
+  assert.equal(findAll(t.app, cls('chline')).length, 5);
+  assert.equal(findAll(t.app, cls('chline'))[0].textContent.startsWith('Ch 2 '), true);
+  assert.equal(findAll(t.app, cls('wronglist'))[0].children.length, 1);
+  assert.ok(t.app.textContent.includes('empty'));
+  assert.equal(JSON.parse(t.store['beagle-english-v1']).testBest, 29);
+  btnText(t.app, 'All sets').click();
+  assert.ok(t.app.textContent.includes('best 29 / 30'));
+  // set best scores were not touched
+  assert.deepEqual(JSON.parse(t.store['beagle-english-v1']).best, {});
+});
+
+test('leaving a test asks first', () => {
+  const asked = [];
+  let answer = false;
+  const t = start({ confirm: (m) => { asked.push(m); return answer; } });
+  startTestBtn(t).click();
+  btnText(t.app, '← All sets').click();
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0], 'Leave the test? Your answers will be lost.');
+  assert.ok(heading(t).startsWith('Final test · Part 1'));
+  answer = true;
+  btnText(t.app, '← All sets').click();
+  assert.equal(rows(t.app).length, t.ENG.WB.allSets().length);
+});

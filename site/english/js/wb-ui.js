@@ -32,7 +32,25 @@
     nextGroup: 'Next group',
     finish: 'Finish',
     keys: 'Tap a word, then a gap. Tap a filled gap to take its word back. Esc clears the selection.',
-    redLeft: 'Not right yet: {n}. Fix the red gaps, then check again.'
+    redLeft: 'Not right yet: {n}. Fix the red gaps, then check again.',
+    test: 'Final test',
+    testBest: 'best {n} / {m}',
+    testHead: 'Final test · Part {i} of {n}',
+    prevPart: '← Previous part',
+    nextPart: 'Next part →',
+    submit: 'Submit test',
+    emptyAsk: '{n} gaps are empty. Submit anyway?',
+    emptyAsk1: '1 gap is empty. Submit anyway?',
+    leaveAsk: 'Leave the test? Your answers will be lost.',
+    testDone: 'Final test finished',
+    score: 'Score: {n} / {m}',
+    chapterLine: 'Ch {ch} {title}: {n} / {m}',
+    mistakes: 'Mistakes',
+    noMistakes: 'No mistakes. Well done!',
+    empty: 'empty',
+    youPut: 'You put:',
+    wrongFormTag: 'wrong form',
+    newTest: 'New test'
   };
   const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? String(o[k]) : m));
 
@@ -44,10 +62,12 @@
 
   const store = getStorage();
   let progress = WB.loadProgress(store);
-  let view = 'start';          // 'start' | 'set' | 'end'
+  let view = 'start';          // 'start' | 'set' | 'end' | 'test' | 'testend'
   let round = null;
   let sel = null;              // null | { kind: 'word', word } | { kind: 'gap', id }
-  let reviewRun = null;        // null | { groups, index }
+  let test = null;             // null | a test from WB.newTest
+let testIdx = 0;
+let reviewRun = null;        // null | { groups, index }
   let els = { gaps: {}, words: {} };
 
   /* ---------- names ---------- */
@@ -65,6 +85,10 @@
     const h = el('h1', '', T.title);
     h.tabIndex = -1;
     box.append(h, el('p', 'intro', T.intro));
+    const trow = el('div', 'testrow');
+    trow.append(button('btn primary testbtn', T.test, startTest));
+    if (typeof progress.testBest === 'number') trow.append(el('span', 'testbest', fmt(T.testBest, { n: progress.testBest, m: 30 })));
+    box.append(trow);
     const n = missedCount();
     if (n > 0) box.append(button('btn primary rev', T.review + ' (' + n + ')', startReview));
     app.append(box);
@@ -98,6 +122,47 @@
     if (!ok) return;
     WB.clearProgress(store);
     progress = { best: {}, missed: [] };
+    render();
+  }
+
+  /* ---------- the final test ---------- */
+  function startTest() {
+    test = WB.newTest(Math.random);
+    testIdx = 0;
+    round = test.parts[0];
+    sel = null;
+    view = 'test';
+    render();
+  }
+  function goPart(i) {
+    testIdx = i;
+    round = test.parts[i];
+    sel = null;
+    render();
+  }
+  function leaveTest() {
+    let ok = false;
+    try { ok = !!window.confirm(T.leaveAsk); } catch (e) { ok = false; }
+    if (!ok) return;
+    test = null;
+    round = null;
+    sel = null;
+    view = 'start';
+    render();
+  }
+  function doSubmit() {
+    if (!test) return;
+    const empty = test.parts.reduce((n, p) => n + p.items.filter((i) => p.slots[i.id].word === null).length, 0);
+    if (empty > 0) {
+      let ok = false;
+      try { ok = !!window.confirm(empty === 1 ? T.emptyAsk1 : fmt(T.emptyAsk, { n: empty })); } catch (e) { ok = false; }
+      if (!ok) return;
+    }
+    WB.submitTest(test);
+    progress = WB.recordTest(progress, test);
+    WB.saveProgress(store, progress);
+    sel = null;
+    view = 'testend';
     render();
   }
 
@@ -174,9 +239,12 @@
     const o = opts || {};
     els = { gaps: {}, words: {} };
     const head = el('div', 'sethead');
-    head.append(button('btn back', T.allSets, () => { view = 'start'; sel = null; render(); }));
+    const inTest = view === 'test';
+    head.append(button('btn back', T.allSets, inTest ? leaveTest : () => { view = 'start'; sel = null; render(); }));
     let title;
-    if (round.review && reviewRun) {
+    if (inTest) {
+      title = fmt(T.testHead, { i: testIdx + 1, n: test.parts.length }) + ' · Ch ' + round.ch + ' ' + round.chTitle;
+    } else if (round.review && reviewRun) {
       title = T.review + ' · ' + (reviewRun.index + 1) + ' of ' + reviewRun.groups.length + ' · from ' + shortName(round.set);
     } else {
       title = fullName(round.set);
@@ -227,14 +295,20 @@
 
     // actions
     const wrong = round.items.filter((i) => round.slots[i.id].state === 'wrong').length;
-    const status = el('p', 'status', round.checks > 0 && wrong > 0 ? fmt(T.redLeft, { n: wrong }) : '');
+    const status = el('p', 'status', !inTest && round.checks > 0 && wrong > 0 ? fmt(T.redLeft, { n: wrong }) : '');
     status.setAttribute('role', 'status');
     const acts = el('div', 'actions');
-    const chk = button('btn primary check', T.check, doCheck);
-    const filledNow = round.items.some((i) => round.slots[i.id].state === 'filled');
-    chk.disabled = !(WB.allFilled(round) && filledNow);
-    acts.append(chk);
-    if (round.checks > 0) acts.append(button('btn show', T.showAnswers, doShow));
+    if (inTest) {
+      if (testIdx > 0) acts.append(button('btn prev', T.prevPart, () => goPart(testIdx - 1)));
+      if (testIdx < test.parts.length - 1) acts.append(button('btn primary next', T.nextPart, () => goPart(testIdx + 1)));
+      else acts.append(button('btn primary submit', T.submit, doSubmit));
+    } else {
+      const chk = button('btn primary check', T.check, doCheck);
+      const filledNow = round.items.some((i) => round.slots[i.id].state === 'filled');
+      chk.disabled = !(WB.allFilled(round) && filledNow);
+      acts.append(chk);
+      if (round.checks > 0) acts.append(button('btn show', T.showAnswers, doShow));
+    }
     app.append(status, acts, el('p', 'keys', T.keys));
 
     if (o.gap && els.gaps[o.gap]) return els.gaps[o.gap];
@@ -288,10 +362,42 @@
     return h;
   }
 
+  /* ---------- end of the test ---------- */
+  function renderTestEnd() {
+    const res = WB.submitTest(test);
+    const box = el('section', 'hero');
+    const h = el('h1', '', T.testDone);
+    h.tabIndex = -1;
+    box.append(h, el('p', 'score', fmt(T.score, { n: res.score, m: res.total })));
+    const lines = el('ul', 'chlines');
+    for (const c of res.chapters) lines.append(el('li', 'chline', fmt(T.chapterLine, { ch: c.ch, title: c.title, n: c.score, m: c.total })));
+    box.append(lines);
+    box.append(el('h2', 'mistakes', res.wrong.length ? T.mistakes : T.noMistakes));
+    const list = el('ol', 'items done wronglist');
+    for (const w of res.wrong) {
+      const parts = w.item.text.split('___');
+      const p = el('p', 'sentence');
+      p.append(el('span', '', parts[0]), el('b', 'ans', w.item.answer), el('span', '', parts[1]));
+      const li = el('li', 'item');
+      const given = el('p', 'given');
+      given.append(doc.createTextNode(T.youPut + ' '));
+      given.append(w.given === null ? el('span', 'gempty', T.empty) : el('s', 'gword', w.given));
+      if (w.wrongForm) given.append(doc.createTextNode(' '), el('span', 'formtag', T.wrongFormTag));
+      li.append(p, given);
+      list.append(li);
+    }
+    box.append(list);
+    const acts = el('div', 'actions');
+    acts.append(button('btn primary', T.newTest, startTest), button('btn', T.allSets.replace('← ', ''), () => { test = null; round = null; view = 'start'; render(); }));
+    box.append(acts);
+    app.append(box);
+    return h;
+  }
+
   /* ---------- keyboard ---------- */
   doc.addEventListener('keydown', (ev) => {
     if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
-    if (ev.key === 'Escape' && view === 'set' && sel) {
+    if (ev.key === 'Escape' && (view === 'set' || view === 'test') && sel) {
       sel = null;
       render({ keepScroll: true });
     }
@@ -304,11 +410,14 @@
     let target;
     if (view === 'set' && !round) view = 'start';
     if (view === 'end' && !round) view = 'start';
+    if ((view === 'test' || view === 'testend') && !test) view = 'start';
+    if (view === 'test' && !round) view = 'start';
     if (view === 'start') target = renderStart();
     else if (view === 'end') target = renderEnd();
+    else if (view === 'testend') target = renderTestEnd();
     else target = renderSet(o);
     if (target) focusSoon(target);
-    const staying = view === 'set' && (o.gap || o.word || o.firstWrong || o.keepScroll);
+    const staying = (view === 'set' || view === 'test') && (o.gap || o.word || o.firstWrong || o.keepScroll);
     if (!staying) { try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } }
   }
 

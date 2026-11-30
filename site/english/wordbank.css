@@ -58,6 +58,8 @@ h1:focus, h2:focus { outline: none; }
 .setrow .name { flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
 .setrow .best { margin-left: auto; color: var(--ink2); font-size: 15px; }
 .setrow .best.has { color: var(--good); font-weight: 700; font-size: 17px; }
+.testrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 10px; }
+.testbest { color: var(--good); font-weight: 700; }
 .startfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; }
 .clonelink { color: var(--accent); font-weight: 600; }
 
@@ -91,6 +93,15 @@ h1:focus, h2:focus { outline: none; }
 .done .sentence { line-height: 1.6; }
 .ans { color: var(--good); font-weight: 700; }
 .ans.missed { color: var(--shown); }
+
+/* end of the final test */
+.chlines { list-style: none; margin: 0 0 6px; padding: 0; }
+.chline { padding: 2px 0; }
+.mistakes { font-size: 20px; margin: 18px 0 8px; }
+.given { margin: 2px 0 0; color: var(--ink2); font-size: 16px; }
+.gword { color: var(--bad); text-decoration: line-through; font-weight: 600; }
+.gempty { font-style: italic; }
+.formtag { color: var(--shown); font-weight: 600; margin-left: 6px; }
 
 @media (max-width: 480px) {
   body { font-size: 17px; }
