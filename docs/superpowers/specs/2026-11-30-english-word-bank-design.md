@@ -165,7 +165,7 @@ ENG.WB.chapters.push({
 ### Content checks (before merge)
 
 - An n-gram check against the book text (main session, script outside the repo): no sentence shares 8+ consecutive words with the source.
-- A review pass (a Sonnet reviewer, with the section text) for accuracy against the book and for gap uniqueness: for every gap, every other word of the bank is tried and must fail. Fixes are made by the writers; no second review round when the fixes are only rewordings.
+- A review pass (a Sonnet reviewer, with the section text) for accuracy against the book and for gap uniqueness: for every gap, every other word of the bank is tried and must fail. The reviewer fixes what it finds in place and lists each fix; no second review round when the fixes are only rewordings.
 - All five chapters ship in this one branch and pull request.
 
 ## Files (suggested; the split is the builder's call)
