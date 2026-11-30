@@ -1051,10 +1051,10 @@
                 ],
                 answer: 0,
                 hint: t('Palyginkite karbonilo anglies krūvį neutraliame ir protonizuotame karbonile.', 'Compare the charge on the carbonyl carbon in the neutral and the protonated carbonyl.'),
-                solution: t('$C=O^+^−H$ stipriau traukia elektronus nei $C=O$, todėl $δ+$ ant anglies didesnis ir silpnam nukleofilui užtenka mažesnės energijos atakuoti.', '$C=O^+^−H$ withdraws electrons more strongly than $C=O$, so the $δ+$ on carbon is larger and a weak nucleophile can attack with less energy.')
+                solution: t('$C=OH+$ stipriau traukia elektronus nei $C=O$, todėl $δ+$ ant anglies didesnis ir silpnam nukleofilui užtenka mažesnės energijos atakuoti.', '$C=OH+$ withdraws electrons more strongly than $C=O$, so the $δ+$ on carbon is larger and a weak nucleophile can attack with less energy.')
               }
             ],
-            why: t('Rūgštinė terpė didina karbonilgrupės aktyvumą. Silpni nukleofilai (alkoholiai, vanduo) su juo reaguoja daug greičiau (hidratas ir pusacetalis susidaro ir be rūgšties, o acetaliui susidaryti rūgšties būtina), o stiprūs nukleofilai (hidridas, cianidas) atakuoja ir neutralų karbonilą.', 'An acidic medium raises the reactivity of the carbonyl group. Weak nucleophiles (alcohols, water) react much faster with it (a hydrate and a hemiacetal also form without acid, but acetal formation requires it), while strong ones (hydride, cyanide) also attack the neutral carbonyl.'),
+            why: t('Rūgštinė terpė didina karbonilgrupės aktyvumą. Silpni nukleofilai (alkoholiai, vanduo) su juo reaguoja daug greičiau (hidratas ir hemiacetalis susidaro ir be rūgšties, o acetaliui susidaryti rūgšties būtina), o stiprūs nukleofilai (hidridas, cianidas) atakuoja ir neutralų karbonilą.', 'An acidic medium raises the reactivity of the carbonyl group. Weak nucleophiles (alcohols, water) react much faster with it (a hydrate and a hemiacetal also form without acid, but acetal formation requires it), while strong ones (hydride, cyanide) also attack the neutral carbonyl.'),
             src: 'L13 p6, p8'
           },
           {

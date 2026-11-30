@@ -87,7 +87,7 @@
     { id: 'anil', a: '[NH3+]c1ccccc1', k: 0, pka: 4.6, src: 'L4 p30', nm: t('anilinio jonas', 'anilinium ion') },
     { id: 'hcn', a: 'C#N', k: 0, pka: 9.31, src: 'L4 p38', nm: t('vandenilio cianidas', 'hydrogen cyanide') },
     { id: 'phenol', a: 'Oc1ccccc1', k: 0, pka: 9.9, src: 'L4 p11', nm: t('fenolis', 'phenol') },
-    { id: 'acac', a: 'CC(=O)CC(C)=O', k: 3, pka: 9.0, src: 'L4 p11', nm: t('pentan-2,4-dionas', 'pentane-2,4-dione') },
+    { id: 'acac', a: 'CC(=O)CC(C)=O', k: 3, pka: 9.0, src: 'L4 p11', nm: t('2,4-pentandionas', 'pentane-2,4-dione') },
     { id: 'water', a: 'O', k: 0, pka: 15.7, src: 'L4 p11', nm: t('vanduo', 'water') },
     { id: 'meoh', a: 'CO', k: 1, pka: 15.6, src: 'S2.23', nm: t('metanolis', 'methanol') },
     { id: 'etoh', a: 'CCO', k: 2, pka: 16, src: 'L4 p11', nm: t('etanolis', 'ethanol') },
@@ -616,7 +616,7 @@
         },
         { scheme: { items: [M('CC(=O)O'), PLUS, M('O'), EQ, M('CC(=O)[O-]'), PLUS, M('[OH3+]')] }, caption: t('Acto rūgštis vandenyje: acetato ir oksonio jonai.', 'Acetic acid in water: acetate and hydronium ions.'), src: 'L4 p8' },
         {
-          p: t('$Ka = [CH3COO^-^][H3O^+^] / [CH3COOH]$. Acto rūgščiai $1,75·10^−5^$ ($Ka$): Ka maža: acto rūgštis vandenyje disocijuoja tik nežymiai. Ka nėra disociavusios dalies dydis: 0,1 mol/L acto rūgšties tirpale disocijuoja tik apie 1 % molekulių. Patogiau naudoti neigiamą logaritmą, $pKa = −lg Ka$; acto rūgšties $pKa$ yra 4,75.',
+          p: t('$Ka = [CH3COO^-^][H3O^+^] / [CH3COOH]$. Acto rūgšties $Ka = 1,75·10^−5^$: Ka maža, acto rūgštis vandenyje disocijuoja tik nežymiai. Ka nėra disociavusios dalies dydis: 0,1 mol/L acto rūgšties tirpale disocijuoja tik apie 1 % molekulių. Patogiau naudoti neigiamą logaritmą, $pKa = −lg Ka$; acto rūgšties $pKa$ yra 4,75.',
             '$Ka = [CH3COO^-^][H3O^+^] / [CH3COOH]$. For acetic acid $Ka = 1.75·10^−5^$: Ka is small: acetic acid dissociates only slightly in water. Ka is not the fraction dissociated: in a 0.1 mol/L solution of acetic acid only about 1 % of the molecules are dissociated. It is more convenient to use the negative logarithm: $pKa = −lg Ka$, for acetic acid $pKa = 4.75$.'),
           src: 'L4 p9, T p33'
         },
@@ -691,12 +691,12 @@
         },
         { resonance: [{ smi: 'CC(=O)[O-]' }, { smi: 'CC([O-])=O' }], caption: t('Acetato anijonas: dvi lygiavertės rezonansinės formulės.', 'The acetate anion: two equivalent resonance structures.'), src: 'L4 p17' },
         {
-          p: t('Tas pats su fenoksidu: krūvis pasiskirsto žiede ($pKa$ 9,9), o alkoksido krūvis lieka ant vieno deguonies (etanolis 16). Pentan-2,4-dione ($pKa$ 9,0) anijono krūvis delokalizuotas per dvi $C=O$ grupes, todėl šis $C–H$ junginys rūgštesnis už fenolį, o acetonas, turintis vieną $C=O$ grupę, yra daug silpnesnė rūgštis (19,3).',
+          p: t('Tas pats su fenoksidu: krūvis pasiskirsto žiede ($pKa$ 9,9), o alkoksido krūvis lieka ant vieno deguonies (etanolis 16). 2,4-pentandiono ($pKa$ 9,0) anijono krūvis delokalizuotas per dvi $C=O$ grupes, todėl šis $C–H$ junginys rūgštesnis už fenolį, o acetonas, turintis vieną $C=O$ grupę, yra daug silpnesnė rūgštis (19,3).',
             'The same holds for phenoxide: the charge is spread over the ring ($pKa$ 9.9), while the alkoxide charge stays on one oxygen (ethanol 16). In pentane-2,4-dione ($pKa$ 9.0) the anion charge is delocalised over two $C=O$ groups, so this $C–H$ compound is more acidic than phenol, whereas acetone with a single $C=O$ group is a much weaker acid (19.3).'),
           src: 'L4 p11'
         },
         { resonance: [{ smi: '[O-]c1ccccc1' }, { smi: 'O=C1C=CC=C[CH-]1' }, { smi: 'O=C1C=C[CH-]C=C1' }], caption: t('Fenoksido anijonas: krūvis pasiekia o- ir p- padėtis.', 'The phenoxide anion: the charge reaches the ortho and para positions.'), src: 'L4 p11' },
-        { resonance: [{ smi: 'CC(=O)[CH-]C(C)=O' }, { smi: 'CC([O-])=CC(C)=O' }], caption: t('Pentan-2,4-diono anijonas: krūvis dalijasi tarp anglies ir deguonies.', 'The pentane-2,4-dione anion: the charge is shared between carbon and oxygen.'), src: 'L4 p11' },
+        { resonance: [{ smi: 'CC(=O)[CH-]C(C)=O' }, { smi: 'CC([O-])=CC(C)=O' }], caption: t('2,4-pentandiono anijonas: krūvis dalijasi tarp anglies ir deguonies.', 'The pentane-2,4-dione anion: the charge is shared between carbon and oxygen.'), src: 'L4 p11' },
         { h: t('2. Rūgštinio centro atomas: elektrinis neigiamumas ir dydis', '2. The atom of the acidic centre: electronegativity and size') },
         {
           p: t('Didėjant atomo elektriniam neigiamumui, didėja gebėjimas išlaikyti neigiamą krūvį, todėl O–H rūgštys stipresnės už N–H rūgštis, o šios – už C–H rūgštis. Nesočiuosiuose junginiuose C–H rūgštingumas dėl hibridizacijos didesnis: anglies elektrinis neigiamumas yra apie 2,5 ($sp^3^$), 2,8 ($sp^2^$) ir 3,1 ($sp$). Todėl acetilenas ir jo dariniai jau yra rūgštys.',
@@ -745,7 +745,7 @@
             head: [t('Rūgštis', 'Acid'), f('pKa'), t('Rūgštis', 'Acid'), f('pKa')],
             rows: [[M('C'), t('≈50', '≈50'), M('C(Cl)(Cl)Cl'), nt(15.7)]]
           },
-          caption: t('Chloras (−I) padaro C–H rūgštį daug stipresnę: metanas ir chloroformas. Reikšmės apytikslės (metano pKa paprastai nurodomas 48–50), tikrasis chloroformo pKa didesnis, tačiau kryptis ($−I$ didina rūgštingumą) ta pati.', 'Chlorine (−I) makes a C–H acid much stronger: methane and chloroform. The values are approximate (the pKa of methane is usually given as 48–50); the real pKa of chloroform is higher, but the trend ($−I$ raises acidity) is the same.'),
+          caption: t('Chloras (−I) padaro C–H rūgštį daug stipresnę: metanas ir chloroformas. Reikšmės apytikslės (metano pKa paprastai nurodomas 48–50; chloroformo pKa vandenyje apie 15,7, DMSO apie 24), tačiau kryptis ($−I$ didina rūgštingumą) ta pati.', 'Chlorine (−I) makes a C–H acid much stronger: methane and chloroform. The values are approximate (the pKa of methane is usually given as 48–50); the pKa of chloroform is about 15.7 in water and about 24 in DMSO, but the trend ($−I$ raises acidity) is the same.'),
           src: 'L4 p21, T p35'
         },
         {
@@ -1501,8 +1501,8 @@
       id: 'u04.rank.8',
       q: [{ p: t('Palyginkite keturių junginių rūgštingumą (visi turi tik vieną rūgščiausią vandenilį).', 'Compare the acidity of four compounds (each has one most acidic hydrogen).') }, { mol: [M('CC(C)=O'), M('CCO'), M('CC(=O)CC(C)=O'), M('Oc1ccccc1')] }],
       steps: [
-        orderStep(['CC(=O)CC(C)=O', 'Oc1ccccc1', 'CCO', 'CC(C)=O'], HINT_ANION, t('Pentan-2,4-dionas (9,0) > fenolis (9,9) > etanolis (16) > acetonas (19,3).', 'Pentane-2,4-dione (9.0) > phenol (9.9) > ethanol (16) > acetone (19.3).')),
-        atomsStep(t('Bakstelėkite pentan-2,4-diono atomą, kuris atiduoda protoną.', 'Tap the atom of pentane-2,4-dione that gives up the proton.'), 'CC(=O)CC(C)=O', [3],
+        orderStep(['CC(=O)CC(C)=O', 'Oc1ccccc1', 'CCO', 'CC(C)=O'], HINT_ANION, t('2,4-pentandionas (9,0) > fenolis (9,9) > etanolis (16) > acetonas (19,3).', 'Pentane-2,4-dione (9.0) > phenol (9.9) > ethanol (16) > acetone (19.3).')),
+        atomsStep(t('Bakstelėkite 2,4-pentandiono atomą, kuris atiduoda protoną.', 'Tap the atom of pentane-2,4-dione that gives up the proton.'), 'CC(=O)CC(C)=O', [3],
           t('Kurio vandenilio praradimas leidžia anijono krūviui pasiskirstyti per abi $C=O$ grupes?', 'Loss of which hydrogen lets the charge of the anion spread over both $C=O$ groups?'), t('Atomas Nr. 4 (CH₂ tarp dviejų karbonilų): anijono krūvis delokalizuojamas per abu deguonies atomus.', 'Atom no. 4 (the CH₂ between the two carbonyls): the anion charge is delocalised over both oxygen atoms.')),
         reasonStep(t('Diketono anijono krūvis delokalizuotas per dvi $C=O$ grupes; acetone yra tik viena grupė, o alkoksido krūvis lieka vienas.', 'The charge of the diketone anion is delocalised over two $C=O$ groups; acetone has only one such group, and the alkoxide charge stays alone.'), [
           t('C–H rūgštys visada silpnesnės už O–H rūgštis, todėl diketonas negali būti stipresnis už fenolį.', 'C–H acids are always weaker than O–H acids, so the diketone cannot be stronger than phenol.'),

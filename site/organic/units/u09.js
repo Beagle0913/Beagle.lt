@@ -1403,7 +1403,9 @@
       const ks = [];
       for (let tries = 0; tries < 60 && ks.length < n; tries++) {
         const k = ctx.pick(rpool);
-        if (ks.every((x) => SUB[x].lvl !== SUB[k].lvl)) ks.push(k);
+        // CN against CF3/CCl3: the textbook class order (CN moderate, CF3 strong) and the Hammett constants disagree, so never ask it
+        const contested = (x, y) => (x === 'CN' && (y === 'CF3' || y === 'CCl3')) || (y === 'CN' && (x === 'CF3' || x === 'CCl3'));
+        if (ks.every((x) => SUB[x].lvl !== SUB[k].lvl && !contested(x, k))) ks.push(k);
       }
       if (ks.length < n) throw new Error('u09.rate: no pool');
       const sorted = ks.slice().sort((x, y) => SUB[y].lvl - SUB[x].lvl);

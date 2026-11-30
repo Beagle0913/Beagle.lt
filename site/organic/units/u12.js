@@ -150,8 +150,8 @@
             src: 'L12 p2'
           },
           {
-            rule: t('Polioliai yra stipresnės rūgštys už vienhidroksilius alkoholius: kaimyninė OH grupė traukia elektronus (−I) ir stabilizuoja alkoholiato anijoną. Todėl jie reaguoja su šarmais, taip pat su sunkiųjų metalų hidroksidais, kurie vandenyje nesitirpsta.',
-              'Polyols are stronger acids than monohydric alcohols: the neighbouring OH group withdraws electrons (−I) and stabilises the alkoxide anion. So they also react with alkalis and with insoluble heavy-metal hydroxides.'),
+            rule: t('Polioliai yra stipresnės rūgštys už vienhidroksilius alkoholius: kaimyninė OH grupė traukia elektronus (−I) ir stabilizuoja alkoholiato anijoną. Todėl jie reaguoja su šarmais, taip pat su sunkiųjų metalų hidroksidais, kurie vandenyje nesitirpsta. Iš tikrųjų su vandeniniu šarmu ir etanolis, ir etandiolis deprotonuojasi tik nedaug (pKa ~15–16 ir ~14–15); aiškiai juos atskiria $Cu(OH)2$.',
+              'Polyols are stronger acids than monohydric alcohols: the neighbouring OH group withdraws electrons (−I) and stabilises the alkoxide anion. So they also react with alkalis and with insoluble heavy-metal hydroxides. In fact, with aqueous alkali both ethanol and ethanediol are deprotonated only slightly (pKa ~15–16 and ~14–15); only $Cu(OH)2$ separates them clearly.'),
             src: 'L12 p3'
           },
           { h: t('Vario hidroksido bandymas', 'The copper hydroxide test') },
@@ -942,7 +942,7 @@
               hint: t('Kuris reagentas reikalauja stipresnės rūgšties nei paprastas alkoholis?', 'Which reagent needs a stronger acid than an ordinary alcohol?'),
               solution: t('Natris reaguoja su abiem (alkoholiatai), azoto rūgštis esterina abu. Šarmą ir netirpų sunkiojo metalo hidroksidą neutralizuoja tik stipresnė rūgštis – poliolis.', 'Sodium reacts with both (alkoxides), and nitric acid esterifies both. Only the stronger acid, the polyol, neutralises an alkali and an insoluble heavy-metal hydroxide.')
             }],
-            why: t('Poliolis yra stipresnė rūgštis dėl kaimyninės OH grupės. Todėl jis reaguoja su silpnesne baze (šarmu) ir su $Cu(OH)2$, o paprastas alkoholis – ne.', 'A polyol is the stronger acid because of the neighbouring OH group. So it reacts with the weaker base (alkali) and with $Cu(OH)2$, while a simple alcohol does not.'),
+            why: t('Poliolis yra stipresnė rūgštis dėl kaimyninės OH grupės. Todėl jis reaguoja su silpnesne baze (šarmu) ir su $Cu(OH)2$, o paprastas alkoholis – ne. Iš tikrųjų su vandeniniu šarmu ir etanolis, ir etandiolis deprotonuojasi tik nedaug (pKa ~15–16 ir ~14–15); aiškiai juos atskiria $Cu(OH)2$.', 'A polyol is the stronger acid because of the neighbouring OH group. So it reacts with the weaker base (alkali) and with $Cu(OH)2$, while a simple alcohol does not. In fact, with aqueous alkali both ethanol and ethanediol are deprotonated only slightly (pKa ~15–16 and ~14–15); only $Cu(OH)2$ separates them clearly.'),
             src: 'L12 p2–3'
           }
         ]
@@ -1045,7 +1045,7 @@
                   solution: t('Rūgštingumas: ' + lt, 'Acidity: ' + en)
                 },
                 {
-                  prompt: t('Kodėl šioje eilėje ' + names[pr.i].lt + ' yra stipresnė rūgštis už ' + names[pr.j].lt + '?', 'Why is ' + names[pr.i].en + ' a stronger acid than ' + names[pr.j].en + ' in this order?'),
+                  prompt: t('Kodėl šioje eilėje ' + names[pr.i].lt + ' yra stipresnė rūgštis nei ' + names[pr.j].lt + '?', 'Why is ' + names[pr.i].en + ' a stronger acid than ' + names[pr.j].en + ' in this order?'),
                   kind: 'choice', options: reasonOpts, answer: 0,
                   hint: t('Nupieškite abu anijonus ir pažiūrėkite, kuris geriau išlaiko neigiamą krūvį.', 'Draw both anions and see which holds the negative charge better.'),
                   solution: R.right

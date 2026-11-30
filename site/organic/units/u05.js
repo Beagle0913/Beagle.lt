@@ -715,7 +715,7 @@
           src: 'L5 p47'
         },
         {
-          rule: t('Užstotoji konformacija turi didžiausią energiją, nes suartėja $C–H$ ryšių elektronai (torsinė, Pitzerio įtempis); sustabdytoji – mažiausią. Etano energijų skirtumas (sukimosi barjeras) yra 12 kJ/mol; jis mažas, todėl kambario temperatūroje etanas sukasi nuolat ir yra konformacijų pusiausvyrinis mišinys.',
+          rule: t('Užstotoji konformacija turi didžiausią energiją, nes suartėja $C–H$ ryšių elektronai (torsinė, Pitzerio įtemptis); sustabdytoji – mažiausią. Etano energijų skirtumas (sukimosi barjeras) yra 12 kJ/mol; jis mažas, todėl kambario temperatūroje etanas sukasi nuolat ir yra konformacijų pusiausvyrinis mišinys.',
             'The eclipsed conformation has the highest energy because the $C–H$ bonding electrons come close (torsional or Pitzer strain); the staggered one has the lowest. For ethane the energy difference (the rotational barrier) is 12 kJ/mol; it is small, so at room temperature ethane rotates all the time and is an equilibrium mixture of conformations.'),
           src: 'L5 p47'
         },
@@ -758,7 +758,7 @@
             steps: [
               [{ p: t('Priekinis atomas $C1$ turi $Cl$, $H$, $H$; užpakalinis $C2$ turi $CH3$, $H$, $H$. Dvi didelės grupės: $Cl$ ir $CH3$.', 'The front atom $C1$ carries $Cl$, $H$, $H$; the back atom $C2$ carries $CH3$, $H$, $H$. The two large groups are $Cl$ and $CH3$.') }],
               [{ p: t('Stabiliausia – sustabdytoji, kurioje $Cl$ ir $CH3$ yra kuo toliau viena nuo kitos (anti, 180°).', 'The most stable one is staggered, with $Cl$ and $CH3$ as far apart as possible (anti, 180°).') }, { newman: { front: ['Cl', 'H', 'H'], back: ['CH3', 'H', 'H'], angle: 180 } }],
-              [{ p: t('Nestabiliausia – užstotoji, kurioje $Cl$ stovi tiesiai prieš $CH3$ (0°): čia veikia ir torsinė įtampa, ir didelių grupių atostūmis.', 'The least stable one is eclipsed with $Cl$ directly in front of $CH3$ (0°): torsional strain and repulsion of the large groups act together.') }, { newman: { front: ['Cl', 'H', 'H'], back: ['CH3', 'H', 'H'], angle: 0 } }]
+              [{ p: t('Nestabiliausia – užstotoji, kurioje $Cl$ stovi tiesiai prieš $CH3$ (0°): čia veikia ir torsinė įtemptis, ir didelių grupių atostūmis.', 'The least stable one is eclipsed with $Cl$ directly in front of $CH3$ (0°): torsional strain and repulsion of the large groups act together.') }, { newman: { front: ['Cl', 'H', 'H'], back: ['CH3', 'H', 'H'], angle: 0 } }]
             ]
           },
           claims: [{ name: ['ClCCC', t('1-chlorpropanas', '1-chloropropane')] }]
@@ -773,7 +773,7 @@
       id: 'rings',
       title: t('Cikloalkanų konformacijos: kėdė, ašiniai ir ekvatoriniai ryšiai', 'Conformations of cycloalkanes: the chair, axial and equatorial bonds'),
       blocks: [
-        { h: t('Žiedo įtempis', 'Ring strain') },
+        { h: t('Žiedo įtemptis', 'Ring strain') },
         {
           p: t('Ciklų stabilumą mažina kampinė (Bajerio) įtemptis, atsirandanti dėl valentinių kampų nukrypimo nuo $sp3$ hibridizacijos anglies kampo 109,5°, ir torsinė įtemptis dėl užstotų ryšių.',
             'The stability of rings is lowered by angle (Baeyer) strain, caused by the bond angles deviating from the 109.5° of an $sp3$ atom, and by torsional strain from eclipsed bonds.'),
@@ -1651,11 +1651,11 @@
                 prompt: t('Kaip šios konformacijos energija atrodo tarp visų to paties junginio konformacijų?', 'Where does the energy of this conformation stand among all conformations of the same compound?'),
                 kind: 'choice', options: eopts.map(x => ({ text: x })), answer: ENERGY[cl],
                 hint: t('Didžiausia energija, kai didelės grupės arčiausiai viena kitos; mažiausia – kai labiausiai nutolusios.', 'The energy is highest when the large groups are closest to each other and lowest when they are as far apart as possible.'),
-                solution: t(cl === 'anti' ? 'Anti konformacijoje didelės grupės nutolusios labiausiai: tai energijos minimumas.' : cl === 'gauche' ? 'Goš konformacija sustabdyta, bet grupės arti viena kitos (van der Valso atostūmis), todėl energija šiek tiek didesnė už anti.' : cl === 'part' ? 'Užstotoji konformacija turi didesnę energiją (torsinė įtampa), bet grupės $' + X + '$ ir $' + Y + '$ užstoja vandenilius, todėl tai ne aukščiausias maksimumas.' : 'Grupės $' + X + '$ ir $' + Y + '$ užstoja viena kitą: torsinė įtampa ir van der Valso atostūmis kartu duoda didžiausią energiją.',
+                solution: t(cl === 'anti' ? 'Anti konformacijoje didelės grupės nutolusios labiausiai: tai energijos minimumas.' : cl === 'gauche' ? 'Goš konformacija sustabdyta, bet grupės arti viena kitos (van der Valso atostūmis), todėl energija šiek tiek didesnė už anti.' : cl === 'part' ? 'Užstotoji konformacija turi didesnę energiją (torsinė įtemptis), bet grupės $' + X + '$ ir $' + Y + '$ užstoja vandenilius, todėl tai ne aukščiausias maksimumas.' : 'Grupės $' + X + '$ ir $' + Y + '$ užstoja viena kitą: torsinė įtemptis ir van der Valso atostūmis kartu duoda didžiausią energiją.',
                   cl === 'anti' ? 'In the anti conformation the large groups are as far apart as possible: this is the energy minimum.' : cl === 'gauche' ? 'The gauche conformation is staggered but the groups are close (van der Waals repulsion), so its energy is a little above anti.' : cl === 'part' ? 'An eclipsed conformation has higher energy (torsional strain), but $' + X + '$ and $' + Y + '$ eclipse hydrogens, so it is not the highest maximum.' : '$' + X + '$ and $' + Y + '$ eclipse each other: torsional strain and van der Waals repulsion together give the highest energy.')
               }
             ],
-            why: t('Sukantis apie $C–C$ ryšį molekulė keičia konformaciją. Užstotosios konformacijos turi daugiau energijos (torsinė įtampa), sustabdytosios – mažiau; didelės grupės mažiausiai trukdo viena kitai anti padėtyje.',
+            why: t('Sukantis apie $C–C$ ryšį molekulė keičia konformaciją. Užstotosios konformacijos turi daugiau energijos (torsinė įtemptis), sustabdytosios – mažiau; didelės grupės mažiausiai trukdo viena kitai anti padėtyje.',
               'Rotation about the $C–C$ bond changes the conformation. Eclipsed conformations have more energy (torsional strain), staggered ones less; large groups interfere least in the anti position.'),
             src: 'L5 p49'
           };
@@ -1680,7 +1680,7 @@
               solution: t('Stabiliausia yra konformacija su mažiausia energija, t. y. ta, kurioje didelės grupės labiausiai nutolusios.', 'The most stable conformation is the one of lowest energy, where the large groups are farthest apart.')
             }
           ],
-          why: t('Konformacijos energiją didina torsinė įtampa (užstoti ryšiai) ir van der Valso atostūmis tarp didelių grupių. Todėl užstotoji konformacija, kurioje didelės grupės užstoja viena kitą, yra aukščiausia, o anti – žemiausia.', 'The energy of a conformation is raised by torsional strain (eclipsed bonds) and by van der Waals repulsion between large groups. Hence the eclipsed conformation with the large groups in front of each other is the highest and anti the lowest.'),
+          why: t('Konformacijos energiją didina torsinė įtemptis (užstoti ryšiai) ir van der Valso atostūmis tarp didelių grupių. Todėl užstotoji konformacija, kurioje didelės grupės užstoja viena kitą, yra aukščiausia, o anti – žemiausia.', 'The energy of a conformation is raised by torsional strain (eclipsed bonds) and by van der Waals repulsion between large groups. Hence the eclipsed conformation with the large groups in front of each other is the highest and anti the lowest.'),
           src: 'L5 p49'
         };
       }
@@ -2299,7 +2299,7 @@
     /* ---------------------------------------------------------------- conformations and strain ---- */
     {
       id: 'u05.confreason',
-      title: t('Konformacijos ir įtempis: priežastys', 'Conformations and strain: reasons'),
+      title: t('Konformacijos ir įtemptis: priežastys', 'Conformations and strain: reasons'),
       mirrors: ['S3.8', 'S3.9', 'S3.19', 'S3.20', 'S3.21'],
       bank: [
         {
@@ -2316,9 +2316,9 @@
             {
               prompt: t('Kas lemia etano sukimosi barjerą?', 'What causes the rotational barrier of ethane?'), kind: 'choice',
               options: [
-                { text: t('Suartėjusių $C–H$ ryšių elektronų atostūmis užstotoje konformacijoje (torsinė įtampa).', 'Repulsion of the $C–H$ bonding electrons when the bonds come close in the eclipsed conformation (torsional strain).') },
+                { text: t('Suartėjusių $C–H$ ryšių elektronų atostūmis užstotoje konformacijoje (torsinė įtemptis).', 'Repulsion of the $C–H$ bonding electrons when the bonds come close in the eclipsed conformation (torsional strain).') },
                 { text: t('Metilo grupių van der Valso atostūmis.', 'Van der Waals repulsion of methyl groups.') },
-                { text: t('Kampinė (Bajerio) įtampa.', 'Angle (Baeyer) strain.') },
+                { text: t('Kampinė (Bajerio) įtemptis.', 'Angle (Baeyer) strain.') },
                 { text: t('Vandeniliniai ryšiai tarp molekulių.', 'Hydrogen bonds between molecules.') }
               ],
               answer: 0,
@@ -2331,7 +2331,7 @@
               solution: t('Etano barjeras yra 12 kJ/mol: toks mažas, kad kambario temperatūroje molekulė laisvai sukasi.', 'The barrier of ethane is 12 kJ/mol: so low that at room temperature the molecule rotates freely.')
             }
           ],
-          why: t('Konformacijų energijų skirtumas sukuria sukimosi barjerą. Etane jis atsiranda tik dėl torsinės įtampos, todėl yra mažas, ir etanas yra konformacijų pusiausvyrinis mišinys.', 'The energy difference between conformations creates a rotational barrier. In ethane it comes from torsional strain alone and is therefore small, so ethane is an equilibrium mixture of conformations.'),
+          why: t('Konformacijų energijų skirtumas sukuria sukimosi barjerą. Etane jis atsiranda tik dėl torsinės įtempties, todėl yra mažas, ir etanas yra konformacijų pusiausvyrinis mišinys.', 'The energy difference between conformations creates a rotational barrier. In ethane it comes from torsional strain alone and is therefore small, so ethane is an equilibrium mixture of conformations.'),
           src: 'L5 p47'
         },
         {
@@ -2358,14 +2358,14 @@
               options: [
                 { text: t('Abi $CH3$ grupės artimos, todėl veikia van der Valso atostūmis.', 'The two $CH3$ groups are close, so van der Waals repulsion acts.') },
                 { text: t('Joje ryšiai užstoti.', 'Its bonds are eclipsed.') },
-                { text: t('Joje yra kampinė įtampa.', 'It has angle strain.') },
+                { text: t('Joje yra kampinė įtemptis.', 'It has angle strain.') },
                 { text: t('Joje sutrumpėja $C–C$ ryšys.', 'The $C–C$ bond becomes shorter in it.') }
               ],
               answer: 0, hint: t('Pažiūrėkite į atstumą tarp metilo grupių 60° kampu.', 'Look at the distance between the methyl groups at 60°.'),
-              solution: t('Goš yra sustabdytoji, todėl torsinės įtampos nėra; skirtumas atsiranda dėl artimų $CH3$ grupių van der Valso atostūmio.', 'Gauche is staggered, so there is no torsional strain; the difference comes from the van der Waals repulsion of the nearby $CH3$ groups.')
+              solution: t('Goš yra sustabdytoji, todėl torsinės įtempties nėra; skirtumas atsiranda dėl artimų $CH3$ grupių van der Valso atostūmio.', 'Gauche is staggered, so there is no torsional strain; the difference comes from the van der Waals repulsion of the nearby $CH3$ groups.')
             }
           ],
-          why: t('Sustabdytųjų konformacijų energiją lemia ne torsinė įtampa, o didelių grupių atstumas: anti turi mažiausią energiją, o goš – šiek tiek didesnę. Kambario temperatūroje apie 69 % butano molekulių yra anti, 31 % – goš.', 'The energy of staggered conformations is decided not by torsional strain but by the distance between large groups: anti has the lowest energy, gauche a little more. At room temperature about 69 % of butane molecules are anti and 31 % gauche.'),
+          why: t('Sustabdytųjų konformacijų energiją lemia ne torsinė įtemptis, o didelių grupių atstumas: anti turi mažiausią energiją, o goš – šiek tiek didesnę. Kambario temperatūroje apie 69 % butano molekulių yra anti, 31 % – goš.', 'The energy of staggered conformations is decided not by torsional strain but by the distance between large groups: anti has the lowest energy, gauche a little more. At room temperature about 69 % of butane molecules are anti and 31 % gauche.'),
           src: 'L5 p49'
         },
         {
@@ -2381,7 +2381,7 @@
               prompt: t('Kuri konformacija turi didžiausią energiją?', 'Which conformation has the highest energy?'), kind: 'choice',
               options: [{ text: f('A') }, { text: f('B') }, { text: f('C') }], answer: 1,
               hint: t('Ieškokite užstotosios konformacijos, kurioje didelės grupės arčiausiai viena kitos.', 'Look for the eclipsed conformation in which the large groups are closest to each other.'),
-              solution: t('B yra užstotoji ir abi hidroksigrupės viena prieš kitą: torsinė įtampa ir atostūmis susideda.', 'B is eclipsed with the two hydroxy groups in front of each other: torsional strain and repulsion add up.')
+              solution: t('B yra užstotoji ir abi hidroksigrupės viena prieš kitą: torsinė įtemptis ir atostūmis susideda.', 'B is eclipsed with the two hydroxy groups in front of each other: torsional strain and repulsion add up.')
             },
             {
               prompt: t('Kurios konformacijos yra sustabdytosios?', 'Which conformations are staggered?'), kind: 'multi',
@@ -2405,13 +2405,13 @@
             {
               prompt: t('Kodėl ciklopropanas reakcijose dažniausiai atsiveria?', 'Why does cyclopropane usually open its ring in reactions?'), kind: 'choice',
               options: [
-                { text: t('Atsivėrus žiedui panaikinama didelė įtempis, o „bananiniai“ $C–C$ ryšiai silpni.', 'Ring opening relieves the large strain, and the “banana” $C–C$ bonds are weak.') },
+                { text: t('Atsivėrus žiedui panaikinama didelė įtemptis, o „bananiniai“ $C–C$ ryšiai silpni.', 'Ring opening relieves the large strain, and the “banana” $C–C$ bonds are weak.') },
                 { text: t('Ciklopropanas yra aromatinis.', 'Cyclopropane is aromatic.') },
                 { text: t('Jis turi dvigubą ryšį.', 'It has a double bond.') },
                 { text: t('Jo $C–H$ ryšiai labai poliniai.', 'Its $C–H$ bonds are very polar.') }
               ],
-              answer: 0, hint: t('Ar atviras propanas turėtų tokią įtempį?', 'Would open-chain propane have this strain?'),
-              solution: t('Dėl didelės įtempties ir blogai persidengiančių orbitalių ryšiai tarp anglies atomų silpni, o atsivėrus žiedui įtampa išnyksta.', 'Because of the large strain and poorly overlapping orbitals the bonds between carbons are weak, and ring opening removes the strain.')
+              answer: 0, hint: t('Ar atviras propanas turėtų tokią įtemptį?', 'Would open-chain propane have this strain?'),
+              solution: t('Dėl didelės įtempties ir blogai persidengiančių orbitalių ryšiai tarp anglies atomų silpni, o atsivėrus žiedui įtemptis išnyksta.', 'Because of the large strain and poorly overlapping orbitals the bonds between carbons are weak, and ring opening removes the strain.')
             }
           ],
           why: t('Mažuose cikluose valentiniai kampai nukrypsta nuo 109,5°, ir tai didina energiją. Ciklopropano nuokrypis (49,5°) didžiausias, todėl jis chemiškai aktyviausias.', 'In small rings the bond angles deviate from 109.5° and this raises the energy. The deviation in cyclopropane (49.5°) is the largest, so it is the most reactive chemically.'),

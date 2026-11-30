@@ -911,7 +911,7 @@
               prompt: t('Koks yra pagrindinis produktas?', 'What is the main product?'),
               kind: 'choice', options: opts, answer: 0,
               hint: t('Visi variantai turi tą pačią formulę, todėl lemia tik pakaito vieta.', 'All options have the same formula, so only the position of the substituent matters.'),
-              solution: [{ p: t('Pakaitas patenka į laisvą padėtį greta heteroatomo; azotas ir šoninė grandinė nereaguoja.', 'The substituent enters the free position next to the heteroatom; nitrogen and the side chain do not react.') }, { mol: { smi: right } }]
+              solution: [{ p: t('Pakaitas patenka į laisvą padėtį greta heteroatomo; heteroatomas ir šoninė grandinė nereaguoja.', 'The substituent enters the free position next to the heteroatom; the heteroatom and the side chain do not react.') }, { mol: { smi: right } }]
             },
             {
               prompt: t('Kodėl pirmenybė teikiama padėčiai šalia heteroatomo?', 'Why is the position next to the heteroatom preferred?'),
@@ -924,7 +924,7 @@
               ],
               answer: 0,
               hint: t('Nupieškite abu tarpinius katijonus ir suskaičiuokite jų rezonansines formules.', 'Draw both intermediate cations and count their resonance structures.'),
-              solution: t('Atakuojant $C-2$, krūvį gali paskirstyti ir azoto (ar $O$, $S$) laisvoji pora: susidaro trys formulės. Atakuojant $C-3$ krūvis gali pasiskirstyti tik dviejose padėtyse.', 'When $C-2$ is attacked, the lone pair of nitrogen (or $O$, $S$) can also carry the charge: three structures result. For attack at $C-3$ the charge can be spread over only two positions.')
+              solution: t('Atakuojant $C-2$, krūvį gali paskirstyti ir heteroatomo (N, O, S) laisvoji pora: susidaro trys formulės. Atakuojant $C-3$ krūvis gali pasiskirstyti tik dviejose padėtyse.', 'When $C-2$ is attacked, the lone pair of the heteroatom (N, O, S) can also carry the charge: three structures result. For attack at $C-3$ the charge can be spread over only two positions.')
             }
           ];
           return {
@@ -995,10 +995,10 @@
                 prompt: t('Kuris iš jų yra stipresnė rūgštis (prarandantis $N-H$ protoną)?', 'Which is the stronger acid (losing the $N-H$ proton)?'),
                 kind: 'choice', options: [tx('pirolas', 'pyrrole'), tx('pirolidinas', 'pyrrolidine'), tx('abu vienodai', 'both equally')], answer: 0,
                 hint: t('Palyginkite anijonus: kuriame krūvis gali pasiskirstyti?', 'Compare the anions: in which can the charge be spread out?'),
-                solution: t('Pirolido anijono krūvis pasiskirsto per aromatinį žiedą (pKa ≈ 17). Pirolidido anijono krūvis lieka ant azoto (pKa ≈ 35).', 'The charge of the pyrrolide anion is delocalised over the aromatic ring (pKa ≈ 17). The pyrrolidide charge stays on nitrogen (pKa ≈ 35).')
+                solution: t('Pirolido anijono krūvis pasiskirsto per aromatinį žiedą (pKa ≈ 17). Pirolidino anijono (amido anijono) krūvis lieka ant azoto (pKa ≈ 35).', 'The charge of the pyrrolide anion is delocalised over the aromatic ring (pKa ≈ 17). The pyrrolidide charge stays on nitrogen (pKa ≈ 35).')
               }
             ],
-            why: t('Šie du junginiai rodo priešingas tendencijas. Pirolo azoto pora sekstete daro jį nebaziniu, bet silpnai rūgštišku, o sotus aminas yra bazė ir beveik jokia rūgštis.', 'The two compounds show opposite trends. The pyrrole nitrogen pair in the sextet makes it non-basic but weakly acidic, while the saturated amine is a base and hardly an acid at all.'),
+            why: t('Šie du junginiai rodo priešingas tendencijas. Pirolo azoto pora sekstete daro jį nebaziniu, bet silpnai rūgštiniu, o sotus aminas yra bazė ir beveik jokia rūgštis.', 'The two compounds show opposite trends. The pyrrole nitrogen pair in the sextet makes it non-basic but weakly acidic, while the saturated amine is a base and hardly an acid at all.'),
             src: 'T p141, Klein'
           },
           {
@@ -1261,7 +1261,7 @@
           },
           {
             id: 'u16.pyridine.4',
-            q: [{ p: t('Piridinas kaitinamas su koncentruota $H2SO4$.', 'Pyridine is heated with concentrated $H2SO4$.') }, { scheme: { items: [{ smi: PYRIDINE }, { arrow: '→', above: f('H2SO4 (konc.), t°') }] } }],
+            q: [{ p: t('Piridinas kaitinamas su oleumu ($SO3$ tirpale $H2SO4$) ir $HgSO4$ (~230 °C).', 'Pyridine is heated with oleum ($SO3$ in $H2SO4$) and $HgSO4$ (about 230 °C).') }, { scheme: { items: [{ smi: PYRIDINE }, { arrow: '→', above: t('oleumas, HgSO4, ~230 °C', 'oleum, HgSO4, ~230 °C') }] } }],
             steps: [{
               prompt: t('Kuris yra sulfoninimo produktas?', 'Which is the sulfonation product?'),
               kind: 'choice',
@@ -1462,13 +1462,13 @@
                   { scheme: { items: [{ smi: PYRROLE }, { arrow: '→', above: f('CH3COCl') }] } },
                   { scheme: { items: [{ smi: PYRROLE }, { arrow: '→', above: f('CH3COONO2') }] } },
                   { scheme: { items: [{ smi: PYRIDINE }, { arrow: '→', above: f('CH3I') }] } },
-                  { scheme: { items: [{ smi: PYRIDINE }, { arrow: '→', above: f('H2SO4 (konc.), t°') }] } }
+                  { scheme: { items: [{ smi: PYRIDINE }, { arrow: '→', above: t('oleumas, HgSO4, ~230 °C', 'oleum, HgSO4, ~230 °C') }] } }
                 ],
                 right: [mo('CC(=O)c1ccc[nH]1'), mo('O=[N+]([O-])c1ccc[nH]1'), mo('C[n+]1ccccc1.[I-]'), mo('OS(=O)(=O)c1cccnc1')],
                 pairs: [0, 1, 2, 3]
               },
               hint: t('Prieš kiekvieną reakciją paklauskite: ar elektrofilas jungiasi prie žiedo anglies, ar azotas veikia kaip nukleofilas?', 'Before each reaction ask: does the electrophile bond to a ring carbon, or does the nitrogen act as the nucleophile?'),
-              solution: t('Pirolas reaguoja per $C-2$ (acilinimas, nitrinimas). Piridinas su alkilo halogenidu – per azotą (ketvirtinė druska), su koncentruota $H2SO4$ karštyje – per $C-3$ (sulfoninimas).', 'Pyrrole reacts at $C-2$ (acylation, nitration). Pyridine reacts through nitrogen with an alkyl halide (a quaternary salt), and at $C-3$ with hot concentrated $H2SO4$ (sulfonation).')
+              solution: t('Pirolas reaguoja per $C-2$ (acilinimas, nitrinimas). Piridinas su alkilo halogenidu – per azotą (ketvirtinė druska), kaitinamas su oleumu ir $HgSO4$ (~230 °C) – per $C-3$ (sulfoninimas).', 'Pyrrole reacts at $C-2$ (acylation, nitration). Pyridine reacts through nitrogen with an alkyl halide (a quaternary salt), and, heated with oleum and $HgSO4$ (about 230 °C), at $C-3$ (sulfonation).')
             }],
             why: t('Keturios reakcijos rodo du heterociklų elgesio modelius: elektronų perteklinis pirolas – SEAr ties $C-2$ su švelniais reagentais; piridinas – nukleofilas per azotą arba SEAr ties $C-3$ griežtomis sąlygomis.', 'The four reactions show the two behaviour patterns: electron-rich pyrrole undergoes SEAr at $C-2$ with mild reagents; pyridine is a nucleophile through nitrogen, or undergoes SEAr at $C-3$ under harsh conditions.'),
             src: 'S7.15, T p142-144',

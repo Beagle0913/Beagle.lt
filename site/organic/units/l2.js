@@ -621,8 +621,8 @@
               ['distiliatas grynesnis už gryną acetoną', 'the distillate is purer than pure acetone'],
               ['termometras rodė per mažai', 'the thermometer read too low'],
               ['lūžio rodiklis nepriklauso nuo sudėties', 'the refractive index does not depend on composition']
-            ], 0, t('Kuris skystis turi mažesnį rodiklį: acetonas ar vanduo?', 'Which liquid has the lower index, acetone or water?'),
-              t('Rodiklis 1,349 aiškiai skiriasi nuo lentelės vertės 1,359, todėl distiliatas nėra grynas acetonas; kita atliekų sudedamoji dalis – vanduo ($n$ apie 1,333, mažesnis už acetono).', 'The value 1.349 clearly differs from the table value 1.359, so the distillate is not pure acetone; the other component of the waste is water ($n$ about 1.333, lower than acetone).'))],
+            ], 0, t('Kurio skysčio rodiklis gerokai mažesnis už acetono?', 'Which liquid has an index well below that of acetone?'),
+              t('Rodiklis 1,349 aiškiai skiriasi nuo lentelės vertės 1,359, todėl distiliatas nėra grynas acetonas; kita mišinio sudedamoji dalis – vanduo ($n$ apie 1,333, mažesnis už acetono); daug vandens rodiklį sumažina.', 'The value 1.349 clearly differs from the table value 1.359, so the distillate is not pure acetone; the other component of the mixture is water ($n$ about 1.333, lower than acetone); a lot of water brings the index down.'))],
             why: t('Rodiklis, kuris skiriasi nuo lentelės vertės, rodo priemaišą.', 'A refractive index that differs from the table value points to an impurity.'),
             src: 'LW2 p3, Klein'
           },

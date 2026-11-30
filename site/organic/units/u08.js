@@ -730,9 +730,10 @@
 
   // ---------- u08.alk: building an internal alkyne by alkylating an acetylide ----------
   //   pre: written before the sp carbon; suf: written after it (the attached atom first); ok: a methyl or primary carbon, where SN2 works
+  // ok = may be the haloalkane. Isobutyl (a beta-branched primary halide) may not: the acetylide is a strong base and gives much E2.
   const ALKYL = [
     { pre: 'C', suf: 'C', ok: true }, { pre: 'CC', suf: 'CC', ok: true }, { pre: 'CCC', suf: 'CCC', ok: true }, { pre: 'CCCC', suf: 'CCCC', ok: true },
-    { pre: 'CC(C)C', suf: 'CC(C)C', ok: true }, { pre: 'CC(C)', suf: 'C(C)C', ok: false }, { pre: 'CCC(C)', suf: 'C(C)CC', ok: false }, { pre: 'CC(C)(C)', suf: 'C(C)(C)C', ok: false }
+    { pre: 'CC(C)C', suf: 'CC(C)C', ok: false }, { pre: 'CC(C)', suf: 'C(C)C', ok: false }, { pre: 'CCC(C)', suf: 'C(C)CC', ok: false }, { pre: 'CC(C)(C)', suf: 'C(C)(C)C', ok: false }
   ];
   const T_ALK = {
     id: 'u08.alk',
@@ -772,7 +773,7 @@
       }];
       if (!(R1.ok && R2.ok)) {
         steps.push({
-          prompt: t('Kodėl netinka būdas su antriniu arba tretiniu halogenalkanu?', 'Why does the route with the secondary or tertiary haloalkane fail?'),
+          prompt: t('Kodėl netinka būdas su antriniu, tretiniu arba β-šakotu halogenalkanu?', 'Why does the route with the secondary, tertiary or β-branched haloalkane fail?'),
           kind: 'choice',
           options: [
             { text: t('Acetilenido anijonas yra ir stipri bazė: su šakotu halogenalkanu vyksta eliminavimas (alkenas), o ne pakeitimas.', 'The acetylide anion is also a strong base: with a branched haloalkane elimination (an alkene) wins over substitution.') },
@@ -782,7 +783,7 @@
           ],
           answer: 0,
           hint: t('Acetilenido anijonas yra ne tik nukleofilas, bet ir bazė. Ką stipri bazė daro su sunkiai prieinama C–X vieta?', 'The acetylide anion is a base as well as a nucleophile. What does a strong base do with a hindered C–X carbon?'),
-          solution: t('Prie šakoto atomo nukleofilui sunku prieiti, o bazė lengvai atplėšia gretimą protoną: vyksta eliminavimas (E2). Todėl šakotas fragmentas imamas kaip alkinas, o halogenalkanas parenkamas pirminis arba metilo.', 'A nucleophile cannot easily reach a branched carbon, but a base easily removes a neighbouring proton: elimination (E2) takes over. So the branched part is taken as the alkyne, and the haloalkane is methyl or primary.')
+          solution: t('Prie šakoto atomo (antrinio, tretinio ar β-šakoto, pvz., izobutilo) nukleofilui sunku prieiti, o bazė lengvai atplėšia gretimą protoną: vyksta eliminavimas (E2). Todėl šakotas fragmentas imamas kaip alkinas, o halogenalkanas parenkamas pirminis arba metilo.', 'A nucleophile cannot easily reach a branched carbon (secondary, tertiary or β-branched, such as isobutyl), but a base easily removes a neighbouring proton: elimination (E2) takes over. So the branched part is taken as the alkyne, and the haloalkane is methyl or primary.')
         });
       }
       const ns = nameStep(ctx, target, t('Pavadinkite sintezuojamą alkiną.', 'Name the alkyne that is made.'));
@@ -790,8 +791,8 @@
       return {
         q: [{ p: t('Reikia pagaminti šį internalinį alkiną iš mažesnių dalių.', 'This internal alkyne is to be built from smaller pieces.') }, { mol: { smi: target } }],
         steps,
-        why: t('Terminalinis alkinas su $NaNH2$ virsta acetilenidu, kuris yra stiprus nukleofilas ir SN2 mechanizmu pakeičia halogenalkano halogeną: prailgėja anglies grandinė. Taip iš terminalinio alkino gaunamas internalinis. Kadangi acetilenidas ir bazė, halogenalkanas turi būti metilo arba pirminis.',
-          'A terminal alkyne with $NaNH2$ becomes an acetylide, a strong nucleophile that replaces the halogen of a haloalkane by SN2, lengthening the carbon chain. This turns a terminal alkyne into an internal one. Because the acetylide is also a base, the haloalkane must be methyl or primary.'),
+        why: t('Terminalinis alkinas su $NaNH2$ virsta acetilenidu, kuris yra stiprus nukleofilas ir SN2 mechanizmu pakeičia halogenalkano halogeną: prailgėja anglies grandinė. Taip iš terminalinio alkino gaunamas internalinis. Kadangi acetilenidas ir bazė, halogenalkanas turi būti metilo arba nešakotas pirminis.',
+          'A terminal alkyne with $NaNH2$ becomes an acetylide, a strong nucleophile that replaces the halogen of a haloalkane by SN2, lengthening the carbon chain. This turns a terminal alkyne into an internal one. Because the acetylide is also a base, the haloalkane must be methyl or an unbranched primary.'),
         src: 'L8 p13'
       };
     }
