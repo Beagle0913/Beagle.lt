@@ -38,6 +38,19 @@
         "lt": "Based on L. A. Allison, Fundamental Molecular Biology, Ch 2–5 and 8",
         "en": "Based on L. A. Allison, Fundamental Molecular Biology, Ch 2–5 and 8"
       }
+    },
+    {
+      "id": "physchem",
+      "path": "physchem/",
+      "name": { "lt": "Fizikinė chemija", "en": "Physical chemistry" },
+      "summary": {
+        "lt": "Termodinamika, entropija, Gibso energija ir pusiausvyra, elektrochemija ir membranos: teorijos testas, formulės atpažinimas ir skaičiavimo uždaviniai.",
+        "en": "Thermodynamics, entropy, Gibbs energy and equilibrium, electrochemistry and membranes: a theory test, formula recognition and calculation problems."
+      },
+      "note": {
+        "lt": "Pagal VU GMC Bendrosios ir fizikinės chemijos kurso II koliokviumo temas · LT / EN",
+        "en": "Based on the second-colloquium topics of the VU GMC General and Physical Chemistry course · LT / EN"
+      }
     }
   ]
 }

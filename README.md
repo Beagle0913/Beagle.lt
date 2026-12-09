@@ -15,10 +15,13 @@ site/                       everything served at beagle.lt, and nothing else
     index.html  trainer.css  js/…  README.md
   organic/                  the organic chemistry trainer
     index.html  trainer.css  js/…  units/…  README.md
+  physchem/                 the physical chemistry trainer (thermodynamics, equilibrium, electrochemistry; LT / EN)
+    index.html  trainer.css  js/…  README.md
   english/                  the English trainer ("Word bank" final test practice and the "Clone a gene" lesson; English only)
     index.html  trainer.css  js/…  README.md
 tests/
   organic/                  the organic trainer's tests (engine, units, content checks)
+  physchem/                 the physical chemistry trainer's tests (data, generators, parser, page, interface)
   english/                  the English trainer's tests (Word bank content, engine and interface; lesson content, engine, pictures, interface)
   math/test.js              the trainer's test suite, moved out of the served folder
   site/                     tests for the shared script and the pages
@@ -55,7 +58,7 @@ The home and 404 pages follow this contract: `<body class="home" data-title="KEY
 
 ## Test
 
-`npm test`. It runs the tests for the shared script and the pages, the organic trainer's tests, the English trainer's tests, then the maths trainer's suite. The organic content check uses 40 seeds per generator locally and 300 on CI (`CI=true`); `SEEDS=300 UNIT=u07 node --test tests/organic/content.test.js` checks one unit at full depth.
+`npm test`. It runs the tests for the shared script and the pages, the organic trainer's tests, the English trainer's tests, the physical chemistry trainer's tests, then the maths trainer's suite. The organic content check uses 40 seeds per generator locally and 300 on CI (`CI=true`); `SEEDS=300 UNIT=u07 node --test tests/organic/content.test.js` checks one unit at full depth.
 
 ## Safety rules
 
