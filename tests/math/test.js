@@ -12,7 +12,7 @@
  */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', '..', 'site', 'math', 'js');
-const code = ['core.js', 'gen1.js', 'gen2.js', 'gen0.js', 'lt1.js', 'lt2.js', 'lt0.js', 'explain.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\n;globalThis.__x={TYPES,checkStep,numeric,parseNum,S,val,selfCheck,EXPLAIN};';
+const code = ['core.js', 'gen1.js', 'gen2.js', 'gen0.js', 'gen3.js', 'gen4.js', 'lt1.js', 'lt2.js', 'lt0.js', 'lt3.js', 'lt4.js', 'explain.js', 'explain3.js', 'explain4.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\n;globalThis.__x={TYPES,checkStep,numeric,parseNum,S,val,selfCheck,EXPLAIN};';
 vm.runInThisContext(code);
 const { TYPES, checkStep, numeric, parseNum, S, selfCheck, EXPLAIN } = globalThis.__x;
 const N = +process.argv[2] || 400; let fails = 0;
@@ -27,6 +27,10 @@ for (const [s, e] of [['3/4', .75], ['-2,5', -2.5], ['0.5', .5], ['3sqrt(2)', 3 
   ['1 1', NaN], ['1 1/2', NaN], ['1.2.3', NaN], ['abc', NaN], ['', NaN], ['3+', NaN], ['(2', NaN], ['2)', NaN], ['1e5', NaN], ['sqrt(-1)', NaN], ['0/0', NaN], ['<b>1</b>', NaN], ['3i', NaN], ['x', NaN]]) {
   const v = parseNum(s); if (!(Object.is(v, e) || Math.abs(v - e) < 1e-12 || (isNaN(v) && isNaN(e)))) fail('parser', JSON.stringify(s), v, e);
 }
+
+// tol option: absolute tolerance on a num field
+{ const f = { k: 'num', tol: 0.001 }, stp = { fields: [f], ans: [0.18232] }, chk = x => checkStep(stp, [x], {}).ok;
+  if (!chk(0.1823)) fail('tol accepts 0.1823'); if (chk(0.185)) fail('tol rejects 0.185'); if (chk(NaN)) fail('tol rejects NaN'); }
 
 /* ---------- every type has complete notes in both languages ---------- */
 for (const t of TYPES) for (const lg of ['en', 'lt']) {
@@ -131,6 +135,9 @@ const VER = {
   angle: (v, s) => { const { a, b } = v, c = (dotp(a, a) + dotp(b, b) - dotp(a.map((x, i) => x - b[i]), a.map((x, i) => x - b[i]))) / (2 * len(a) * len(b)); ok(eq(A_(s, 2), c), 'cos by law of cosines'); ok(A_(s, 3) === (Math.abs(c) < 1e-9 ? 1 : c > 0 ? 0 : 2), 'type'); ok(eq(A_(s, 1, 0), len(a)) && eq(A_(s, 1, 1), len(b)), 'lengths'); },
   share: (v, s) => { const L = len(v.Vv), sa = dotp(v.A, v.Vv) / L / L, sb = dotp(v.Bd, v.Vv) / L / L; ok(eq(A_(s, 0), L), '|V|'); ok(eq(A_(s, 2, 0), sa) && eq(A_(s, 2, 1), sb), 'shares'); ok(A_(s, 3) === (sa > sb ? 0 : 1) && sa > 0 && sb > 0 && sa < 1 && sb < 1, 'closer'); }
 };
+
+const h = { A_, eq, ok, limOK, Nn };
+Object.assign(VER, require('./ver3.js')(h), require('./ver4.js')(h));
 
 /* ---------- 2. round trip + 3. independent verification ---------- */
 const sameAns = (a, b) => JSON.stringify(a, (k, x) => typeof x === 'function' ? undefined : (typeof x === 'number' ? Math.round(x * 1e9) / 1e9 : x)) === JSON.stringify(b, (k, x) => typeof x === 'function' ? undefined : (typeof x === 'number' ? Math.round(x * 1e9) / 1e9 : x));

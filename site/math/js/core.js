@@ -167,10 +167,11 @@ function parseNum(str) {
 }
 
 /* ---------- checking ---------- */
-function close(a, b, mod) {
+function close(a, b, mod, tol) {
   if (typeof a !== 'number' || isNaN(a)) return false;
   if (!isFinite(b)) return a === b;
   if (!isFinite(a)) return false;
+  if (tol !== undefined) return isFinite(b) && Math.abs(a - b) <= tol;
   if (mod) { const d = (((a - b) % mod) + mod) % mod; return Math.min(d, mod - d) < 1e-6; }
   return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
 }
@@ -185,7 +186,7 @@ function checkStep(step, vals, ctx) {
   const bad = [];
   step.fields.forEach((f, k) => {
     const a = numeric(f, step.ans[k]), v = vals[k];
-    if (f.k === 'num') { if (!close(v, a, f.mod)) bad.push({ f: k }); }
+    if (f.k === 'num') { if (!close(v, a, f.mod, f.tol)) bad.push({ f: k }); }
     else if (f.k === 'mat') { const cells = []; a.forEach((r, i) => r.forEach((x, j) => { if (!close(v[i][j], x)) cells.push([i, j]); })); if (cells.length) bad.push({ f: k, cells }); }
     else if (f.k === 'choice') { if (v !== a) bad.push({ f: k }); }
     else if (f.k === 'checks') { if (a.some((x, i) => !!x !== !!v[i])) bad.push({ f: k }); }
@@ -226,7 +227,11 @@ const TOPICS = [
   { n: 6, name: 'Complex numbers', lt: 'Kompleksiniai skaičiai', test: 1 },
   { n: 7, name: 'Eigenvalues and eigenvectors', lt: 'Tikrinės reikšmės ir tikriniai vektoriai', test: 1 },
   { n: 8, name: 'Iterated matrices', lt: 'Iteruotųjų matricų metodai', test: 1 },
-  { n: 9, name: 'Limits', lt: 'Ribos', test: 2 }
+  { n: 9, name: 'Limits', lt: 'Ribos', test: 2 },
+  { n: 10, name: 'Limits: sin x / x and the number e', lt: 'Ribos: sin x / x ir skaičius e', test: 2 },
+  { n: 11, name: 'Derivatives', lt: 'Išvestinės', test: 2 },
+  { n: 12, name: "The differential and L'Hôpital's rule", lt: 'Diferencialas ir Liopitalio taisyklė', test: 2 },
+  { n: 13, name: 'Graphing a function', lt: 'Kokybinis grafiko braižymas', test: 2 }
 ];
 const TYPES = [];
 const reg = (id, topic, name, lt, method, gen) => TYPES.push({ id, topic, name, lt, method, gen });
