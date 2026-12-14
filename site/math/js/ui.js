@@ -7,7 +7,7 @@
   const STR = {
     lt: {
       brand: 'GMC matematikos <b>pratybų</b> treniruoklis', reset: 'Ištrinti pažangą', reset2: 'Spustelėkite dar kartą, kad ištrintumėte', choose: 'Pasirinkite uždavinio tipą', nav: 'Uždavinių tipai',
-      mix1: 'Mišrūs uždaviniai (1 KD)', mix1s: '1–8 temos', mix2: 'Mišrūs uždaviniai (ribos)', mix2s: '9 tema', mix: 'mišrūs', title: 'GMC matematikos treniruoklis', skip: 'Praleisti šį uždavinį', stepOf: (k, n) => `${k} žingsnis iš ${n}`, solved: 'išspręsta be pagalbos', streak: 'iš eilės',
+      mix1: 'Mišrūs uždaviniai (1 KD)', mix1s: '1–8 temos', mix2: 'Mišrūs uždaviniai (2 KD)', mix2s: '9–13 temos', mix: 'mišrūs', title: 'GMC matematikos treniruoklis', skip: 'Praleisti šį uždavinį', stepOf: (k, n) => `${k} žingsnis iš ${n}`, solved: 'išspręsta be pagalbos', streak: 'iš eilės',
       topic: n => `${n} tema`, panel: 'Kaip mąstyti', idea: 'Idėja', plan: 'Planas', trap: 'Dažna klaida', quick: 'Pasitikriname', rule: 'Taisyklė', check: 'Tikrinti', hint: 'Užuomina', show: 'Rodyti atsakymą', solL: 'Sprendimas', nohint: 'Šiam žingsniui užuominos nėra.',
       fill: 'Pirmiausia užpildykite visus langelius.', cant: v => `Nepavyko perskaityti „${v}“. Rašykite skaičius, trupmenas (3/4), sqrt(3), pi arba inf.`, pickopt: 'Pirmiausia pasirinkite atsakymą.',
       near: 'Labai arti. Įveskite tikslią reikšmę, pavyzdžiui, trupmeną 2/3.', notthat: 'Ne. Bandykite dar kartą.', notyet: 'Dar ne. Pažymėti langeliai neteisingi.',
@@ -16,7 +16,7 @@
     },
     en: {
       brand: 'GMC math <b>pratybos</b> trainer', reset: 'Reset progress', reset2: 'Click again to erase progress', choose: 'Choose exercise type', nav: 'Exercise types',
-      mix1: 'Test 1 mix', mix1s: 'topics 1–8', mix2: 'Limits mix', mix2s: 'topic 9', mix: 'mix', title: 'GMC Math Trainer', skip: 'Skip this problem', stepOf: (k, n) => `Step ${k} of ${n}`, solved: 'solved without help', streak: 'streak',
+      mix1: 'Test 1 mix', mix1s: 'topics 1–8', mix2: 'Test 2 mix', mix2s: 'topics 9–13', mix: 'mix', title: 'GMC Math Trainer', skip: 'Skip this problem', stepOf: (k, n) => `Step ${k} of ${n}`, solved: 'solved without help', streak: 'streak',
       topic: n => `Topic ${n}`, panel: 'How to think about it', idea: 'The idea', plan: 'Plan', trap: 'Common slip', quick: 'Quick check', rule: 'Rule', check: 'Check', hint: 'Hint', show: 'Show answer', solL: 'Worked', nohint: 'No hint for this step.',
       fill: 'Fill in every box first.', cant: v => `I can’t read “${v}”. Use numbers, fractions like 3/4, sqrt(3), pi or inf.`, pickopt: 'Pick an option first.',
       near: 'Very close. Give the exact value, for example a fraction like 2/3.', notthat: 'Not that. Try again.', notyet: 'Not yet. The marked boxes are wrong.',
@@ -58,7 +58,7 @@
     const mixes = el('div', 'mixes');
     const mk = (cls, html, m, current) => { const b = el('button', 'navb ' + cls, html); b.type = 'button'; if (current) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => { mode = m; interacted = true; nav.classList.remove('open'); $('#navtoggle').setAttribute('aria-expanded', 'false'); newProblem(); }); return b; };
     mixes.append(mk('mix', `<span>${S_.mix1}</span><span class="cnt">${S_.mix1s}</span>`, { kind: 'mix', topics: ALL1, label: 'test1' }, mode.label === 'test1'));
-    mixes.append(mk('mix', `<span>${S_.mix2}</span><span class="cnt">${S_.mix2s}</span>`, { kind: 'mix', topics: [9], label: 'test2' }, mode.label === 'test2'));
+    mixes.append(mk('mix', `<span>${S_.mix2}</span><span class="cnt">${S_.mix2s}</span>`, { kind: 'mix', topics: [9, 10, 11, 12, 13], label: 'test2' }, mode.label === 'test2'));
     nav.append(mixes);
     for (const t of TOPICS) {
       const box = el('div', 'topic');
